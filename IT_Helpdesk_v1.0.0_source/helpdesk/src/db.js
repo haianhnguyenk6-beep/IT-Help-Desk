@@ -140,11 +140,16 @@ function openDb(file) {
   for (const t of db.prepare('SELECT id, created_at, priority FROM tickets WHERE due_at IS NULL').all()) {
     setDue.run(dueDate(t.created_at, t.priority), t.id);
   }
+  // Clear stale resolution timestamps left by older team reassignments.
+  db.exec("UPDATE tickets SET resolved_at = NULL WHERE resolved_at IS NOT NULL AND status IN ('New', 'In Progress')");
   // Ticket cũ đã giải quyết: lấy thời điểm giải quyết từ lịch sử trạng thái
   db.exec(`UPDATE tickets SET resolved_at = (
              SELECT MAX(e.created_at) FROM ticket_events e
              WHERE e.ticket_id = tickets.id AND e.type = 'status' AND e.to_value = 'Resolved')
            WHERE resolved_at IS NULL AND status IN ('Resolved', 'Closed')`);
+  db.exec(`CREATE INDEX IF NOT EXISTS tickets_by_requester_date
+             ON tickets(requester_id, created_at DESC, id DESC);
+           CREATE INDEX IF NOT EXISTS tickets_by_status_team ON tickets(status, team_id)`);
   return db;
 }
 

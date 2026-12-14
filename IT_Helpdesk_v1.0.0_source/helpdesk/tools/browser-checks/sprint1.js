@@ -1,9 +1,7 @@
-// Kiểm tra trên trình duyệt (Playwright) cho Sprint 1. Chạy khi server đang ở cổng 3456.
-// Cách dùng: NODE_PATH=$(npm root -g) node tools/browser-checks/sprint1.js
+// Run the isolated browser suite with npm run test:ui.
 const { chromium } = require('playwright');
-const fs = require('fs');
 const OUT = process.env.OUT_DIR || require('node:path').join(__dirname, '..', '..', 'docs', 'screenshots');
-const B = 'http://localhost:3456';
+const B = process.env.BASE_URL || 'http://localhost:3456';
 const log = [];
 const check = (name, ok, detail='') => { log.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ('+detail+')' : ''}`); };
 (async () => {
@@ -39,11 +37,10 @@ const check = (name, ok, detail='') => { log.push(`${ok ? 'PASS' : 'FAIL'}  ${na
   await page.waitForSelector('#ticket-error:visible');
   check('UI TC-04 thiếu tiêu đề hiện lỗi', (await page.textContent('#ticket-error')).includes('bắt buộc'));
   // TC-03: create with attachment
-  fs.writeFileSync('/tmp/claude-0/-home-claude/725e52d4-00c6-5368-89ec-241ad56350f2/scratchpad/loi-may-in.png', Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082','hex'));
   await page.fill('#t-title', 'Máy in tầng 3 không in được');
   await page.selectOption('#t-category', 'Phần cứng'); await page.selectOption('#t-priority', 'High');
   await page.fill('#t-description', 'Máy in HP tầng 3 báo kẹt giấy từ sáng, đã thử tắt mở lại nhưng không được.');
-  await page.setInputFiles('#t-attachment', '/tmp/claude-0/-home-claude/725e52d4-00c6-5368-89ec-241ad56350f2/scratchpad/loi-may-in.png');
+  await page.setInputFiles('#t-attachment', { name: 'loi-may-in.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+nK9sAAAAASUVORK5CYII=', 'base64') });
   await page.screenshot({ path: `${OUT}/02-tao-ticket.png` });
   await page.click('#ticket-submit'); await page.waitForSelector('#toast:visible');
   const toast = await page.textContent('#toast');
@@ -92,6 +89,7 @@ const check = (name, ok, detail='') => { log.push(`${ok ? 'PASS' : 'FAIL'}  ${na
   const sw = await mp.evaluate(() => document.documentElement.scrollWidth);
   check('Màn hình điện thoại không bị tràn ngang (trang đăng nhập)', sw <= 390, `scrollWidth ${sw}`);
   check('Không có lỗi JavaScript', errors.length === 0, errors.join(' | '));
+  if (log.some(line => line.startsWith('FAIL'))) process.exitCode = 1;
   console.log(log.join('\n'));
   await browser.close();
 })();

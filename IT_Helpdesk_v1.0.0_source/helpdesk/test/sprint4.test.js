@@ -198,3 +198,28 @@ describe('R-6 Hiệu năng khi dữ liệu lớn (thử tải Sprint 4)', () => 
     assert.equal(d2, d1 + 1);
   });
 });
+
+it('TC-32 Reassigning a resolved ticket restarts its SLA and removes it from resolved statistics and CSV', async () => {
+  const emp = await login('an.nguyen@helpdesk.local');
+  const lead = await login('lead.dung@helpdesk.local');
+  const t = await create(emp, { title: 'Reassignment regression', category: 'Phần cứng', priority: 'Medium' });
+  await resolve(t.id);
+  const beforeMove = (await call(lead, '/api/dashboard?days=0')).body.summary;
+  const teams = (await call(lead, '/api/teams')).body.teams;
+  const target = teams.find(team => team.name === 'Nhóm Mạng');
+  const result = await call(lead, '/api/tickets/' + t.id + '/reassign', {
+    method: 'POST', json: { teamId: target.id },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ticket.status, 'New');
+  assert.ok(Number.isFinite(result.body.ticket.sla.remainingMs));
+  const afterMove = (await call(lead, '/api/dashboard?days=0')).body.summary;
+  assert.equal(afterMove.total, beforeMove.total);
+  assert.equal(afterMove.open, beforeMove.open + 1);
+  assert.equal(afterMove.resolved, beforeMove.resolved - 1);
+  const csv = (await call(lead, '/api/dashboard/export.csv?days=0')).body;
+  const row = csv.split(/\r?\n/).find(line => line.startsWith(t.code + ',')).split(',');
+  assert.equal(row[4], 'New');
+  assert.equal(row[10], '');
+  assert.equal(row[11], 'Open');
+});

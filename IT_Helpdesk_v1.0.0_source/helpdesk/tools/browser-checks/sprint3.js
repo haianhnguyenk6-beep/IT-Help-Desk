@@ -1,9 +1,8 @@
-// Kiểm tra trên trình duyệt (Playwright) cho Sprint 3. Chạy khi server đang ở cổng 3456.
-// Cách dùng: NODE_PATH=$(npm root -g) node tools/browser-checks/sprint3.js <đường-dẫn-database>
+// Run the isolated browser suite with npm run test:ui.
 const { chromium } = require('playwright');
 const { DatabaseSync } = require('node:sqlite');
 const OUT = process.env.OUT_DIR || require('node:path').join(__dirname, '..', '..', 'docs', 'screenshots/sprint3');
-const B = 'http://localhost:3456';
+const B = process.env.BASE_URL || 'http://localhost:3456';
 const DBF = process.argv[2];
 const SLA = { Critical: 2, High: 4, Medium: 24, Low: 72 };
 const log = []; const check = (n, ok, d='') => log.push(`${ok?'PASS':'FAIL'}  ${n}${d?'  ('+d+')':''}`);
@@ -100,5 +99,6 @@ async function apiCreate(token, f) { const fd = new FormData(); for (const [k,v]
   const sw = await mp.evaluate(() => document.documentElement.scrollWidth);
   check('Trang Theo dõi SLA trên điện thoại không tràn ngang', sw <= 390, `scrollWidth ${sw}`);
   check('Không có lỗi JavaScript', jsErr.length === 0, jsErr.join(' | '));
+  if (log.some(line => line.startsWith('FAIL'))) process.exitCode = 1;
   console.log(log.join('\n')); await browser.close();
 })();

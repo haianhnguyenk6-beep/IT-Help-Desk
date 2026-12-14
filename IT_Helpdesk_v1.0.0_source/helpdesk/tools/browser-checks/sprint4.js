@@ -1,9 +1,8 @@
-// Kiểm tra trên trình duyệt (Playwright) cho Sprint 4. Chạy khi server đang ở cổng 3456.
-// Cách dùng: NODE_PATH=$(npm root -g) node tools/browser-checks/sprint4.js
+// Run the isolated browser suite with npm run test:ui.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const OUT = process.env.OUT_DIR || require('node:path').join(__dirname, '..', '..', 'docs', 'screenshots/sprint4');
-const B = 'http://localhost:3456';
+const B = process.env.BASE_URL || 'http://localhost:3456';
 const log = []; const check = (n, ok, d = '') => log.push(`${ok ? 'PASS' : 'FAIL'}  ${n}${d ? '  (' + d + ')' : ''}`);
 async function apiLogin(email) { const r = await fetch(B + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: 'Helpdesk@123' }) }); return (await r.json()).token; }
 (async () => {
@@ -37,7 +36,7 @@ async function apiLogin(email) { const r = await fetch(B + '/api/auth/login', { 
   await page.selectOption('#dash-days', '30'); await page.waitForTimeout(500);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#dash-export')]);
   const p = await dl.path(); const csv = fs.readFileSync(p, 'utf8').replace(/^﻿/, '').trim().split('\r\n');
-  fs.copyFileSync(p, require('node:path').join(require('node:os').tmpdir(), dl.suggestedFilename()));
+  fs.copyFileSync(p, require('node:path').join(OUT, dl.suggestedFilename()));
   check('Tải CSV: tên file và số dòng', /^helpdesk-tickets-30d-\d{4}-\d{2}-\d{2}\.csv$/.test(dl.suggestedFilename()) && csv.length === api30.summary.total + 1, `${dl.suggestedFilename()}, ${csv.length} dòng`);
 
   await loginAs('lead.dung@helpdesk.local');
@@ -63,5 +62,6 @@ async function apiLogin(email) { const r = await fetch(B + '/api/auth/login', { 
   await mp.screenshot({ path: `${OUT}/04-bao-cao-dien-thoai.png`, fullPage: false });
   check('Không có lỗi JavaScript', jsErr.length === 0, jsErr.join('; '));
   await browser.close();
+  if (log.some(line => line.startsWith('FAIL'))) process.exitCode = 1;
   console.log(log.join('\n'));
 })().catch((e) => { console.error(e); console.log(log.join('\n')); process.exit(1); });

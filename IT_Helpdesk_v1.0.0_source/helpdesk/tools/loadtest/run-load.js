@@ -22,7 +22,7 @@ const run = (opts) => new Promise((res, rej) => autocannon({ duration: 15, ...op
     ['Agent queue (GET /api/tickets/queue)', { connections: 50, headers: { Authorization: 'Bearer ' + agent }, url: B + '/api/tickets/queue' }],
     ['Employee list (GET /api/tickets/mine)', { connections: 50, headers: { Authorization: 'Bearer ' + emp }, url: B + '/api/tickets/mine' }],
     ['Manager dashboard (GET /api/dashboard?days=30)', { connections: 50, headers: { Authorization: 'Bearer ' + mgr }, url: B + '/api/dashboard?days=30' }],
-    ['Create ticket (POST /api/tickets, multipart)', { connections: 20, method: 'POST', headers: { Authorization: 'Bearer ' + emp }, url: B + '/api/tickets',
+    ['Create ticket (POST /api/tickets, multipart)', { connections: 50, method: 'POST', headers: { Authorization: 'Bearer ' + emp }, url: B + '/api/tickets',
       form: { title: { type: 'text', value: 'Load test ticket' }, category: { type: 'text', value: 'Mạng' }, priority: { type: 'text', value: 'Medium' } } }],
   ];
   const rows = [];

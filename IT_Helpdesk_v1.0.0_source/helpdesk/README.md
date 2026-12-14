@@ -1,6 +1,6 @@
 # IT Helpdesk and Support Ticket System – v1.0 (MVP)
 
-Bản hoàn chỉnh sau Sprint 4 (tuần 5, 14/12 – 20/12/2026), gồm 11 user story của MVP (47 story point):
+MVP gồm 11 user story (47 điểm) theo bốn increment trong tài liệu nhóm. Kế hoạch ban đầu kết thúc 20/12, báo cáo gốc ghi nhận bản MVP ngày 04/12; bản kiểm tra trước khi nộp thực hiện ngày 14/12.
 
 | Sprint | Story | Nội dung | Points |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Sau khi ticket ở trạng thái Đã đóng, người gửi thấy ô **Đánh 
 npm test
 ```
 
-31 test case: TC-01 đến TC-08 (Sprint 1), TC-09 đến TC-16 (Sprint 2), TC-17 đến TC-24 (Sprint 3) và TC-25 đến TC-31 (Sprint 4), mỗi sprint một file trong `test/`. Test SLA và dashboard dùng đồng hồ giả lập để tua thời gian. Kết quả lần chạy gần nhất: `test-results.txt`.
+32 test case, trong đó TC-32 kiểm tra SLA, dashboard và CSV sau khi chuyển một ticket đã giải quyết về hàng đợi. Các ca còn lại gồm TC-01 đến TC-08 (Sprint 1), TC-09 đến TC-16 (Sprint 2), TC-17 đến TC-24 (Sprint 3) và TC-25 đến TC-31 (Sprint 4), mỗi sprint một file trong `test/`. Test SLA và dashboard dùng đồng hồ giả lập để tua thời gian. Kết quả chạy cuối nằm trong [submission/evidence](../../submission/evidence).
 
 ## Cấu trúc thư mục
 
@@ -173,3 +173,7 @@ Mỗi lần đổi trạng thái do người khác người gửi thực hiện,
 | POST | /api/sla/escalate | Trưởng nhóm, quản lý | US-09 |
 | GET | /api/dashboard?days=7\|30\|90\|0 | Trưởng nhóm, quản lý | US-11 |
 | GET | /api/dashboard/export.csv?days=… | Trưởng nhóm, quản lý | US-11 |
+
+## Kiểm thử giao diện độc lập
+
+Từ thư mục này chạy `npm ci`, `npx playwright install chromium`, sau đó `npm run test:ui`. Trên Linux có thể cần `npx playwright install --with-deps chromium`. Runner tạo DB và cổng riêng cho từng sprint. Log và ảnh nằm tại `data/ui-results/sprint1` đến `sprint4`. Thiếu trình duyệt hoặc check sai đều làm lệnh trả mã lỗi.

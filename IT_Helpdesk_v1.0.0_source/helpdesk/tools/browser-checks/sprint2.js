@@ -1,8 +1,7 @@
-// Kiểm tra trên trình duyệt (Playwright) cho Sprint 2. Chạy khi server đang ở cổng 3456.
-// Cách dùng: NODE_PATH=$(npm root -g) node tools/browser-checks/sprint2.js
+// Run the isolated browser suite with npm run test:ui.
 const { chromium } = require('playwright');
 const OUT = process.env.OUT_DIR || require('node:path').join(__dirname, '..', '..', 'docs', 'screenshots/sprint2');
-const B = 'http://localhost:3456';
+const B = process.env.BASE_URL || 'http://localhost:3456';
 const log = []; const check = (n, ok, d='') => log.push(`${ok?'PASS':'FAIL'}  ${n}${d?'  ('+d+')':''}`);
 (async () => {
   const browser = await chromium.launch();
@@ -80,5 +79,6 @@ const log = []; const check = (n, ok, d='') => log.push(`${ok?'PASS':'FAIL'}  ${
   const sw = await mp.evaluate(() => document.documentElement.scrollWidth);
   check('Trang chi tiết ticket trên điện thoại không tràn ngang', sw <= 390, `scrollWidth ${sw}`);
   check('Không có lỗi JavaScript', jsErr.length === 0, jsErr.join(' | '));
+  if (log.some(line => line.startsWith('FAIL'))) process.exitCode = 1;
   console.log(log.join('\n')); await browser.close();
 })();

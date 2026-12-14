@@ -119,7 +119,7 @@ function createApp({ db, uploadDir, mailer = createMailer({ db }), clock = () =>
     const assignee = toStatus === 'In Progress' && row.status === 'New' ? actor.id : row.assignee_id;
     let resolvedAt = row.resolved_at || null;
     if (toStatus === 'Resolved') resolvedAt = ts;
-    if (row.status === 'Resolved' && toStatus === 'In Progress') resolvedAt = null; // mở lại: SLA chạy tiếp
+    if (toStatus === 'New' || toStatus === 'In Progress') resolvedAt = null; // mở lại: SLA chạy tiếp
     db.prepare('UPDATE tickets SET status = ?, assignee_id = ?, resolved_at = ?, updated_at = ? WHERE id = ?')
       .run(toStatus, assignee, resolvedAt, ts, row.id);
     addEvent.run(row.id, actor.id, 'status', row.status, toStatus, ts);
