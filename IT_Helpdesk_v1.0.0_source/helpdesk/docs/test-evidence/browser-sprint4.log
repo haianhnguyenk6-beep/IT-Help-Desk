@@ -1,0 +1,13 @@
+PASS  Quản lý vào thẳng trang Báo cáo  (http://localhost:3456/#dashboard)
+PASS  7 thẻ chỉ số, tổng khớp API  (89 Ticket trong kỳ | 2 Đang mở | 1 Đang quá hạn | 87 Đã giải quyết | 81.6% Đúng SLA (71/87) | 23.3 giờ Thời gian xử lý TB | 4.1/5 Đánh giá TB (45))
+PASS  Tỉ lệ đúng SLA khớp API  (81.6% Đúng SLA (71/87))
+PASS  Biểu đồ 30 ngày có 60 cột  (60)
+PASS  Bảng 4 nhóm  (4)
+PASS  Đổi sang 7 ngày: 14 cột, tổng khớp API  (14 cột, tổng 21)
+PASS  Tải CSV: tên file và số dòng  (helpdesk-tickets-30d-2026-12-04.csv, 90 dòng)
+PASS  Trưởng nhóm có menu Báo cáo  (Hàng đợi, Theo dõi SLA, Báo cáo, Email thông báo, Ticket của tôi, Tạo ticket)
+PASS  Trưởng nhóm mở được Báo cáo
+PASS  Nhân viên không có menu và không mở được Báo cáo  (Ticket của tôi, Tạo ticket)
+PASS  Agent gọi API dashboard bị từ chối 403  (403)
+PASS  Báo cáo trên điện thoại không tràn ngang  (scrollWidth 390)
+PASS  Không có lỗi JavaScript

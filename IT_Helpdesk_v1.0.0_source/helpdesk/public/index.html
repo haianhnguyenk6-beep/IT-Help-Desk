@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Helpdesk</title>
+  <style>
+    :root {
+      --bg: #f4f6fa; --card: #ffffff; --ink: #1c2333; --muted: #667085; --line: #e3e7ee;
+      --brand: #2f5bd3; --brand-ink: #ffffff; --danger: #c4372b; --ok-bg: #e7f6ec; --ok-ink: #1d6b3a;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+    [hidden] { display: none !important; }
+    h1 { font-size: 22px; margin: 8px 0 4px; }
+    h2 { font-size: 20px; margin: 0 0 16px; }
+    h3 { font-size: 16px; margin: 28px 0 12px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .logo { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: var(--brand-ink); font-size: 13px; }
+
+    .btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+    .btn:hover { border-color: #c7cfdc; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 600; }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.ghost { background: transparent; }
+    .btn.small { padding: 5px 10px; font-size: 13px; }
+    .btn.block { width: 100%; }
+    .btn:disabled { opacity: .6; cursor: default; }
+
+    label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
+    input, select, textarea { font: inherit; font-weight: 400; padding: 9px 11px; border: 1px solid #cfd6e1; border-radius: 8px; background: #fff; color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #b9c9f3; border-color: var(--brand); }
+    .req { color: var(--danger); }
+    .error { color: var(--danger); background: #fdeeee; border: 1px solid #f4c7c3; padding: 8px 12px; border-radius: 8px; margin: 0; font-size: 14px; }
+
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+    .login-card { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+    .login-card p { margin: 0; }
+
+    .topbar { display: flex; align-items: center; gap: 24px; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+    .nav a { padding: 7px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav a.active { background: #eaf0fd; color: var(--brand); }
+    .who { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .role-chip { background: #eef1f6; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; color: #475467; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+    .view-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .view-head h2 { margin: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .table-card { padding: 0; overflow-x: auto; }
+    table.tickets { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tickets th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fafbfd; }
+    .tickets td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .tickets tr:last-child td { border-bottom: 0; }
+    .tickets tr.link { cursor: pointer; }
+    .tickets tr.link:hover td { background: #f7f9fe; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; white-space: nowrap; }
+    .empty { padding: 20px; margin: 0; color: var(--muted); text-align: center; }
+
+    .badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .st-New { background: #e6eefc; color: #234ea8; }
+    .st-InProgress { background: #fff3d6; color: #8a5a00; }
+    .st-Resolved { background: var(--ok-bg); color: var(--ok-ink); }
+    .st-Closed { background: #eef0f3; color: #475467; }
+    .pr-Critical { background: #fde3e1; color: #a1271d; }
+    .pr-High { background: #ffe9d6; color: #9a4a06; }
+    .pr-Medium { background: #eef1f6; color: #3d4b63; }
+    .pr-Low { background: #f2f4f7; color: #667085; }
+    .em-logged { background: #e6eefc; color: #234ea8; }
+    .em-sent { background: var(--ok-bg); color: var(--ok-ink); }
+    .em-failed { background: #fde3e1; color: #a1271d; }
+
+    .sla { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .sla-on_track { background: #eef6ff; color: #1f5fa8; }
+    .sla-at_risk { background: #fff3d6; color: #8a5a00; }
+    .sla-overdue { background: #fde3e1; color: #a1271d; }
+    .sla-met { background: var(--ok-bg); color: var(--ok-ink); }
+    .sla-breached { background: #fff; color: #a1271d; border: 1px solid #f0b4ae; }
+    .esc { display: inline-block; margin-left: 6px; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; background: #a1271d; color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+    .stat .num { font-size: 26px; font-weight: 700; line-height: 1.2; }
+    .stat .lbl { font-size: 13px; color: var(--muted); }
+    .stat.warn .num { color: #8a5a00; }
+    .stat.bad .num { color: #a1271d; }
+    .stat.good .num { color: var(--ok-ink); }
+    .stars { display: flex; gap: 4px; flex-direction: row-reverse; justify-content: flex-end; }
+    .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .stars label { font-size: 28px; line-height: 1; color: #cfd6e1; cursor: pointer; font-weight: 400; }
+    .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: #e0a100; }
+    .stars input:focus-visible + label { outline: 2px solid #b9c9f3; border-radius: 4px; }
+    .star-view { color: #e0a100; font-size: 20px; letter-spacing: 2px; }
+    .toast { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #bfe4ca; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-weight: 600; }
+    .toast.warn { background: #fff3d6; color: #8a5a00; border-color: #f3dca5; }
+
+    /* Dashboard quản lý (US-11) */
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; } /* 4 thẻ một hàng (BUG-07) */
+    .dash-grid .wide { grid-column: 1 / -1; }
+    .card h3 { margin: 0 0 12px; font-size: 15px; }
+    .bars { display: grid; grid-template-columns: minmax(84px, auto) 1fr 40px; gap: 8px 10px; align-items: center; font-size: 14px; }
+    .bars .track { background: #eef1f6; border-radius: 6px; height: 14px; overflow: hidden; }
+    .bars .fill { background: var(--brand); height: 100%; border-radius: 6px; min-width: 2px; }
+    .bars .fill.zero { background: transparent; }
+    .bars .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .chart svg { width: 100%; height: auto; display: block; }
+    .chart text { font-size: 11px; fill: var(--muted); }
+    .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+    .period { display: flex; gap: 8px; align-items: center; }
+
+    /* Chi tiết ticket (US-06) */
+    .detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+    .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 14px; margin: 0; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; font-weight: 600; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .timeline li:last-child { border-bottom: 0; }
+    .timeline .meta { font-size: 13px; color: var(--muted); }
+    .timeline .event { font-size: 14px; color: #475467; }
+    .timeline .bubble { margin-top: 6px; background: #f7f9fc; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .desc { white-space: pre-wrap; margin: 0; }
+    .email-body { white-space: pre-wrap; font-size: 13px; color: #344054; margin: 6px 0 0; }
+
+    @media (max-width: 760px) {
+      .detail { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .topbar { gap: 10px; padding: 10px 16px; }
+      /* Menu thành một hàng cuộn ngang dưới logo, không xếp dọc khi có nhiều mục (BUG-09) */
+      .nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; }
+      .nav a { white-space: nowrap; }
+      .who { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Màn hình đăng nhập (US-01) -->
+  <section id="login-view" class="login-wrap" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <div class="brand"><span class="logo">HD</span> IT Helpdesk</div>
+      <h1>Đăng nhập</h1>
+      <p class="muted">Dùng tài khoản công ty để gửi và theo dõi yêu cầu hỗ trợ IT.</p>
+      <label>Email
+        <input type="email" name="email" id="login-email" autocomplete="username" required>
+      </label>
+      <label>Mật khẩu
+        <input type="password" name="password" id="login-password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn primary block" id="login-submit">Đăng nhập</button>
+    </form>
+  </section>
+
+  <!-- Khung chính sau khi đăng nhập -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo">HD</span> IT Helpdesk</div>
+      <nav id="nav" class="nav"></nav>
+      <div class="who">
+        <span id="who-name"></span>
+        <span id="who-role" class="role-chip"></span>
+        <button class="btn ghost" id="logout-btn">Đăng xuất</button>
+      </div>
+    </header>
+    <main class="container">
+      <div id="toast" class="toast" role="status" hidden></div>
+
+      <!-- Tạo ticket (US-02) -->
+      <section id="view-create" class="view" hidden>
+        <h2>Tạo yêu cầu hỗ trợ</h2>
+        <form id="ticket-form" class="card form-grid" novalidate>
+          <label class="full"><span>Tiêu đề <span class="req">*</span></span>
+            <input type="text" name="title" id="t-title" maxlength="200" placeholder="Ví dụ: Máy in tầng 3 không in được">
+          </label>
+          <label><span>Danh mục <span class="req">*</span></span>
+            <select name="category" id="t-category"></select>
+          </label>
+          <label><span>Mức ưu tiên <span class="req">*</span></span>
+            <select name="priority" id="t-priority"></select>
+          </label>
+          <label class="full">Mô tả
+            <textarea name="description" id="t-description" rows="4" placeholder="Mô tả sự cố, thời điểm xảy ra, các bước đã thử..."></textarea>
+          </label>
+          <label class="full">File đính kèm (ảnh, PDF; tối đa 5 MB)
+            <input type="file" name="attachment" id="t-attachment" accept="image/png,image/jpeg,image/gif,application/pdf,text/plain">
+          </label>
+          <p class="muted full" style="margin:0;font-size:13px">Ticket sẽ được tự động chuyển đến nhóm hỗ trợ phụ trách danh mục bạn chọn.</p>
+          <p id="ticket-error" class="error full" role="alert" hidden></p>
+          <div class="full actions">
+            <button type="submit" class="btn primary" id="ticket-submit">Gửi yêu cầu</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Ticket của tôi (US-03) -->
+      <section id="view-mine" class="view" hidden>
+        <div class="view-head">
+          <h2>Ticket của tôi</h2>
+          <button class="btn primary" data-go="create">+ Tạo ticket</button>
+        </div>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Mã</th><th>Tiêu đề</th><th>Nhóm xử lý</th><th>Ưu tiên</th><th>Trạng thái</th><th>SLA</th><th>Người xử lý</th><th>Ngày tạo</th></tr></thead>
+            <tbody id="mine-body"></tbody>
+          </table>
+          <p id="mine-empty" class="empty" hidden>Bạn chưa gửi yêu cầu nào.</p>
+          <p id="mine-more" class="empty" hidden></p>
+        </div>
+      </section>
+
+      <!-- Hàng đợi (US-04) theo nhóm (US-05) -->
+      <section id="view-queue" class="view" hidden>
+        <div class="view-head">
+          <h2 id="queue-title">Hàng đợi ticket mới</h2>
+          <div class="actions" style="align-items:center">
+            <select id="queue-team" hidden aria-label="Lọc theo nhóm"></select>
+            <span class="muted" id="queue-count"></span>
+          </div>
+        </div>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Mã</th><th>Tiêu đề</th><th>Nhóm</th><th>Ưu tiên</th><th>SLA</th><th>Người gửi</th><th>Ngày tạo</th><th></th></tr></thead>
+            <tbody id="queue-body"></tbody>
+          </table>
+          <p id="queue-empty" class="empty" hidden>Không có ticket mới trong hàng đợi.</p>
+        </div>
+        <h3>Ticket tôi đang xử lý</h3>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Mã</th><th>Tiêu đề</th><th>Ưu tiên</th><th>Trạng thái</th><th>SLA</th><th>Người gửi</th><th>Cập nhật</th></tr></thead>
+            <tbody id="assigned-body"></tbody>
+          </table>
+          <p id="assigned-empty" class="empty" hidden>Chưa nhận ticket nào.</p>
+        </div>
+      </section>
+
+      <!-- Chi tiết ticket: trạng thái, bình luận, lịch sử (US-06), chuyển nhóm (US-05) -->
+      <section id="view-ticket" class="view" hidden>
+        <div class="view-head">
+          <h2 id="d-title"></h2>
+          <button class="btn" id="d-back">← Quay lại</button>
+        </div>
+        <div class="detail">
+          <div class="stack">
+            <div class="card">
+              <p class="desc" id="d-desc"></p>
+              <p class="muted" id="d-attachment" style="margin:10px 0 0" hidden></p>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0">Trao đổi và lịch sử</h3>
+              <ul class="timeline" id="d-timeline"></ul>
+              <form id="comment-form" class="stack" style="margin-top:14px" novalidate>
+                <label>Thêm bình luận
+                  <textarea id="c-body" rows="3" maxlength="2000" placeholder="Nhập nội dung trao đổi..."></textarea>
+                </label>
+                <p id="comment-error" class="error" role="alert" hidden></p>
+                <div class="actions"><button type="submit" class="btn" id="comment-submit">Gửi bình luận</button></div>
+              </form>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <dl class="facts">
+                <dt>Mã</dt><dd class="code" id="d-code"></dd>
+                <dt>Trạng thái</dt><dd id="d-status"></dd>
+                <dt>Ưu tiên</dt><dd id="d-priority"></dd>
+                <dt>Danh mục</dt><dd id="d-category"></dd>
+                <dt>Nhóm xử lý</dt><dd id="d-team"></dd>
+                <dt>Người xử lý</dt><dd id="d-assignee"></dd>
+                <dt>Người gửi</dt><dd id="d-requester"></dd>
+                <dt>Ngày tạo</dt><dd id="d-created"></dd>
+                <dt>Hạn xử lý</dt><dd id="d-due"></dd>
+                <dt>SLA</dt><dd id="d-sla"></dd>
+              </dl>
+            </div>
+            <div class="card stack" id="d-actions-card">
+              <h3 style="margin:0">Cập nhật</h3>
+              <button class="btn primary" id="d-take" hidden>Nhận xử lý</button>
+              <form id="status-form" class="stack" hidden novalidate>
+                <label>Chuyển trạng thái
+                  <select id="s-to"></select>
+                </label>
+                <label><span>Ghi chú <span class="muted" id="s-hint" style="font-weight:400"></span></span>
+                  <textarea id="s-comment" rows="3" maxlength="2000" placeholder="Ví dụ: Đã thay hộp mực và in thử thành công."></textarea>
+                </label>
+                <p id="status-error" class="error" role="alert" hidden></p>
+                <button type="submit" class="btn primary" id="status-submit">Cập nhật trạng thái</button>
+              </form>
+              <form id="reassign-form" class="stack" hidden novalidate>
+                <label>Chuyển sang nhóm khác
+                  <select id="r-team"></select>
+                </label>
+                <button type="submit" class="btn" id="reassign-submit">Chuyển nhóm</button>
+              </form>
+              <p class="muted" id="d-noaction" style="margin:0" hidden>Không có thao tác nào cho bạn ở trạng thái này.</p>
+            </div>
+            <!-- US-10: đánh giá kết quả xử lý -->
+            <div class="card stack" id="rating-card" hidden>
+              <h3 style="margin:0">Đánh giá kết quả xử lý</h3>
+              <div id="rating-view" hidden></div>
+              <form id="rating-form" class="stack" hidden novalidate>
+                <fieldset style="border:0;padding:0;margin:0">
+                  <legend class="muted" style="font-size:14px;margin-bottom:6px">Bạn hài lòng với cách xử lý ticket này đến đâu?</legend>
+                  <div class="stars" id="rating-stars">
+                    <input type="radio" name="score" id="star5" value="5"><label for="star5" title="5 sao – Rất hài lòng">★</label>
+                    <input type="radio" name="score" id="star4" value="4"><label for="star4" title="4 sao – Hài lòng">★</label>
+                    <input type="radio" name="score" id="star3" value="3"><label for="star3" title="3 sao – Bình thường">★</label>
+                    <input type="radio" name="score" id="star2" value="2"><label for="star2" title="2 sao – Chưa hài lòng">★</label>
+                    <input type="radio" name="score" id="star1" value="1"><label for="star1" title="1 sao – Rất không hài lòng">★</label>
+                  </div>
+                </fieldset>
+                <label>Nhận xét (không bắt buộc)
+                  <textarea id="rating-comment" rows="2" maxlength="500" placeholder="Ví dụ: Xử lý nhanh, hướng dẫn rõ ràng."></textarea>
+                </label>
+                <p id="rating-error" class="error" role="alert" hidden></p>
+                <button type="submit" class="btn primary" id="rating-submit">Gửi đánh giá</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hộp thư email thông báo (US-07, môi trường demo) -->
+      <section id="view-emails" class="view" hidden>
+        <div class="view-head">
+          <h2>Email thông báo đã gửi</h2>
+          <span class="muted" id="emails-mode"></span>
+        </div>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Thời gian</th><th>Ticket</th><th>Người nhận</th><th>Nội dung</th><th>Trạng thái</th></tr></thead>
+            <tbody id="emails-body"></tbody>
+          </table>
+          <p id="emails-empty" class="empty" hidden>Chưa có email nào.</p>
+        </div>
+      </section>
+
+      <!-- Theo dõi SLA và escalation (US-08, US-09) cho trưởng nhóm, quản lý -->
+      <section id="view-sla" class="view" hidden>
+        <div class="view-head">
+          <h2>Theo dõi SLA</h2>
+          <div class="actions" style="align-items:center">
+            <span class="muted" id="sla-checked"></span>
+            <button class="btn" id="sla-run">Kiểm tra quá hạn ngay</button>
+          </div>
+        </div>
+        <div class="stats" id="sla-stats"></div>
+        <p class="muted" id="sla-rule" style="margin:-8px 0 16px;font-size:13px"></p>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Mã</th><th>Tiêu đề</th><th>Nhóm</th><th>Ưu tiên</th><th>Trạng thái</th><th>Người xử lý</th><th>Hạn xử lý</th><th>SLA</th></tr></thead>
+            <tbody id="sla-body"></tbody>
+          </table>
+          <p id="sla-empty" class="empty" hidden>Không có ticket nào đang mở.</p>
+        </div>
+      </section>
+
+      <!-- Dashboard quản lý (US-11) cho quản lý IT và trưởng nhóm -->
+      <section id="view-dashboard" class="view" hidden>
+        <div class="view-head">
+          <h2>Báo cáo hỗ trợ IT</h2>
+          <div class="period">
+            <label style="flex-direction:row;align-items:center;gap:8px">Khoảng thời gian
+              <select id="dash-days">
+                <option value="7">7 ngày qua</option>
+                <option value="30" selected>30 ngày qua</option>
+                <option value="90">90 ngày qua</option>
+                <option value="0">Toàn bộ</option>
+              </select>
+            </label>
+            <button class="btn" id="dash-export">Tải CSV</button>
+          </div>
+        </div>
+        <div class="stats" id="dash-stats"></div>
+        <div class="dash-grid">
+          <div class="card chart wide">
+            <h3>Ticket mới và ticket đã giải quyết theo ngày</h3>
+            <div class="legend"><span><i style="background:var(--brand)"></i>Ticket mới</span><span><i style="background:#7cc39a"></i>Đã giải quyết</span></div>
+            <div id="dash-daily"></div>
+          </div>
+          <div class="card"><h3>Theo trạng thái</h3><div class="bars" id="dash-status"></div></div>
+          <div class="card"><h3>Theo danh mục</h3><div class="bars" id="dash-category"></div></div>
+          <div class="card"><h3>Theo mức ưu tiên</h3><div class="bars" id="dash-priority"></div></div>
+          <div class="card"><h3>Phân bố đánh giá</h3><div class="bars" id="dash-rating"></div></div>
+        </div>
+        <div class="card table-card">
+          <table class="tickets">
+            <thead><tr><th>Nhóm</th><th class="num-cell">Ticket</th><th class="num-cell">Đang mở</th><th class="num-cell">Quá hạn</th><th class="num-cell">Đã giải quyết</th><th class="num-cell">Đúng SLA</th><th class="num-cell">TG xử lý TB</th><th class="num-cell">Đánh giá</th></tr></thead>
+            <tbody id="dash-teams"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="dash-note" style="font-size:13px;margin-top:12px"></p>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

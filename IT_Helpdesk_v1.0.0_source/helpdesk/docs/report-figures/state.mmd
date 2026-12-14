@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction LR
+  [*] --> New: Employee creates ticket<br/>(auto-routed to team, SLA due date set)
+  New --> InProgress: Agent of the team / team lead<br/>"Take" (assignee set)
+  InProgress --> Resolved: Assignee or team lead<br/>resolution note required<br/>(SLA clock stops: Met / Breached)
+  Resolved --> Closed: Requester or team lead<br/>confirms
+  Resolved --> InProgress: Reopen with note<br/>(SLA clock resumes)
+  InProgress --> New: Team lead reassigns<br/>to another team
+  Closed --> [*]: Requester may rate 1–5 stars
+  state "In Progress" as InProgress

@@ -1,0 +1,25 @@
+{
+  "name": "it-helpdesk-ticket-system",
+  "version": "1.0.0",
+  "description": "IT Helpdesk and Support Ticket System - MVP release (US-01 to US-11)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "demo": "node scripts/demo-data.js",
+    "loadtest": "node tools/loadtest/bigdata.js data/big.db 10000 && node tools/loadtest/run-load.js data/big.db large-10k data/loadtest-results.json"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.6.1"
+  },
+  "devDependencies": {
+    "autocannon": "^7.15.0"
+  }
+}

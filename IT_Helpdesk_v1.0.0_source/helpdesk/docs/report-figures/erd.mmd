@@ -1,0 +1,70 @@
+erDiagram
+  TEAMS ||--o{ CATEGORY_RULES : "handles"
+  TEAMS ||--o{ USERS : "has agents"
+  TEAMS ||--o{ TICKETS : "owns queue"
+  USERS ||--o{ SESSIONS : "logs in"
+  USERS ||--o{ TICKETS : "requests"
+  USERS |o--o{ TICKETS : "is assigned"
+  TICKETS ||--o{ COMMENTS : "has"
+  TICKETS ||--o{ TICKET_EVENTS : "history"
+  TICKETS ||--o{ EMAILS : "notifies"
+  USERS ||--o{ COMMENTS : "writes"
+  TEAMS {
+    int id PK
+    text name
+  }
+  CATEGORY_RULES {
+    text category PK
+    int team_id FK
+  }
+  USERS {
+    int id PK
+    text email
+    text full_name
+    text role
+    text password_hash
+    int team_id FK
+  }
+  SESSIONS {
+    text token PK
+    int user_id FK
+    text created_at
+  }
+  TICKETS {
+    int id PK
+    text code
+    text title
+    text category
+    text priority
+    text status
+    int requester_id FK
+    int assignee_id FK
+    int team_id FK
+    text due_at
+    text resolved_at
+    text escalated_at
+    int rating
+    text created_at
+  }
+  COMMENTS {
+    int id PK
+    int ticket_id FK
+    int author_id FK
+    text body
+  }
+  TICKET_EVENTS {
+    int id PK
+    int ticket_id FK
+    int actor_id FK
+    text type
+    text from_value
+    text to_value
+  }
+  EMAILS {
+    int id PK
+    int ticket_id FK
+    text to_email
+    text subject
+    text status
+    text error
+  }

@@ -1,0 +1,42 @@
+=== Sprint 1 browser regression (e2e.js)
+PASS  UI TC-02 sai mật khẩu hiện lỗi
+PASS  UI TC-01 employee vào Ticket của tôi
+PASS  UI TC-04 thiếu tiêu đề hiện lỗi
+PASS  UI TC-03 tạo ticket có mã và New  (Đã tạo ticket HD-0001, trạng thái Mới – đã chuyển đến Nhóm Phần cứng.)
+PASS  UI TC-05 An thấy đúng 3 ticket của mình  (3 dòng)
+PASS  UI TC-06 Bình không thấy ticket của An
+PASS  UI TC-07 hàng đợi sắp xếp theo ưu tiên  (Critical > High > Medium > Low)
+PASS  UI TC-08 nhận xử lý → In Progress, rời hàng đợi  (còn 3 trong hàng đợi)
+PASS  UI Bình thấy ticket đã In Progress  (Đang xử lý)
+PASS  Màn hình điện thoại không bị tràn ngang (trang đăng nhập)  (scrollWidth 390)
+PASS  Không có lỗi JavaScript
+=== Sprint 2 browser regression (e2e2.js)
+PASS  UI TC-09 tạo ticket báo đã chuyển Nhóm Phần cứng  (Đã tạo ticket HD-0001, trạng thái Mới – đã chuyển đến Nhóm Phần cứng.)
+PASS  UI TC-09/10 hàng đợi Cường chỉ có ticket Nhóm Phần cứng  (Máy in tầng 3 không in được | Wi-Fi phòng họp chập chờn)
+PASS  UI TC-11 trưởng nhóm chuyển sang Nhóm Mạng  (Nhóm Mạng)
+PASS  UI ticket Wi-Fi đã rời hàng đợi Nhóm Phần cứng  (còn 1)
+PASS  UI TC-14 thiếu ghi chú khi Resolved bị chặn
+PASS  UI TC-12/15 Resolved và báo đã gửi email  (HD-0001: Đã giải quyết. Đã tạo email thông báo cho người gửi (lưu ở hộp thư demo).)
+PASS  UI TC-12 người gửi thấy Đã giải quyết  (Đã giải quyết)
+PASS  UI TC-12 người gửi thấy ghi chú của agent
+PASS  UI người gửi xác nhận đóng ticket
+PASS  UI TC-11 Nhóm Mạng nhận được ticket Wi-Fi  (Wi-Fi phòng họp chập chờn)
+PASS  UI TC-15 hộp thư có email thông báo  (2 email)
+PASS  Trang chi tiết ticket trên điện thoại không tràn ngang  (scrollWidth 390)
+PASS  Không có lỗi JavaScript
+=== Sprint 3 browser regression (e2e3.js)
+PASS  UI TC-17 hàng đợi hiện cột SLA (máy chiếu sắp quá hạn)  (Máy chiếu phòng họp không lên hình = Sắp quá hạn · còn 45 phút | Máy in tầng 3 không in được = Đúng hạn · còn 3 giờ)
+PASS  UI TC-19 giải quyết trước hạn → Đạt SLA  (Đạt SLA)
+PASS  UI TC-24 ticket quá hạn xếp đầu trang SLA  ( HD-0001 Máy chủ phần mềm kế toán không truy cập được Nhóm Mạng Critical Mới Chưa phân công 16:10 4/12/26 Quá hạn · 40 p)
+PASS  UI TC-20 kiểm tra quá hạn → escalation 1 ticket  (Đã escalation 1 ticket quá hạn: HD-0001. Email đã tạo cho trưởng nhóm.)
+PASS  UI TC-20 nhãn ESC trên ticket quá hạn  (1 nhãn)
+PASS  UI TC-21 chạy lại không escalation trùng
+PASS  UI TC-20 lịch sử ghi nhận escalation
+PASS  UI TC-20 email escalation gửi trưởng nhóm  ( 16:50 4/12/26 HD-0001 lead.dung@helpdesk.local [HD-0001] Quá hạn SLA – cần xử lý (Critical)Chào Phạ)
+PASS  UI nhân viên thấy SLA trong Ticket của tôi  (Cài phần mềm Adobe Reader = Đúng hạn · còn 3 ngày | Máy in tầng 3 không in được = Đạt SLA | Máy chủ phần mềm kế toán không truy cập được = Quá hạn · 40 phútESC)
+PASS  UI TC-22 sau khi đóng hiện form đánh giá
+PASS  UI TC-23 gửi đánh giá khi chưa chọn sao bị chặn
+PASS  UI TC-22 đánh giá 5/5 hiển thị  (★★★★★5/5 · 16:51 4/12/26Anh Cường xử lý rất nhanh, máy in chạy tốt.)
+PASS  UI quản lý mở Theo dõi SLA, thấy đánh giá 5/5 và 1/1 đúng hạn  (4Ticket đang mở2Đúng hạn1Sắp quá hạn1Quá hạn1Đã escalation100%Giải quyết đúng hạn (1/1)5/5Đánh giá trung bình (1))
+PASS  Trang Theo dõi SLA trên điện thoại không tràn ngang  (scrollWidth 390)
+PASS  Không có lỗi JavaScript

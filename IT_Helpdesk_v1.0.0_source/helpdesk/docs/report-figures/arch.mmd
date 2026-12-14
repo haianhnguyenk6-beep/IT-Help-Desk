@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph Client["Web browser (all roles)"]
+    UI["Single-page UI<br/>index.html + app.js<br/>hash routing per role"]
+  end
+  subgraph Server["Node.js 22 process (server.js)"]
+    direction TB
+    MW["Express middleware<br/>authenticate (Bearer token)<br/>requireRole"]
+    API["REST API (21 routes)<br/>tickets · status rules · comments<br/>SLA · escalation · dashboard · CSV"]
+    UP["Multer upload<br/>5 MB · image/PDF/text"]
+    SCH["Escalation timer<br/>every 60 s + on startup"]
+    REP["reports.js<br/>dashboard metrics"]
+    MAIL["mailer.js<br/>SMTP or outbox"]
+    MW --> API
+    API --> UP
+    API --> REP
+    API --> MAIL
+    SCH --> MAIL
+  end
+  DB[("SQLite database<br/>node:sqlite<br/>8 tables")]
+  FS[("uploads/ folder")]
+  SMTP["SMTP server<br/>(optional)"]
+  UI -- "JSON over HTTP" --> MW
+  API --> DB
+  SCH --> DB
+  REP --> DB
+  MAIL --> DB
+  MAIL -. "when SMTP_HOST is set" .-> SMTP
+  UP --> FS
