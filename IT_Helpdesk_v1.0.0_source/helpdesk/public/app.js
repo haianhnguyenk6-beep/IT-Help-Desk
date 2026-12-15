@@ -481,7 +481,7 @@ function dailySvg(daily) {
   const y = (v) => top + (H - top - bottom) * (1 - v / max);
   const ticks = [0, Math.ceil(max / 2), max].filter((v, i, a) => a.indexOf(v) === i);
   const grid = ticks.map((v) => `<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ee"/><text x="${left - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
-  const labelEvery = daily.length > 10 ? 5 : 1;
+  const labelEvery = Math.ceil(daily.length / 7);
   const cols = daily.map((d, i) => {
     const x = left + i * step + step / 2;
     const label = i % labelEvery === 0 || i === daily.length - 1 ? `<text x="${x}" y="${H - 6}" text-anchor="middle">${d.date.slice(8, 10)}/${d.date.slice(5, 7)}</text>` : '';
@@ -494,6 +494,7 @@ function dailySvg(daily) {
 async function loadDashboard() {
   const days = $('dash-days').value;
   const d = await api(`/api/dashboard?days=${days}`);
+  if ($('dash-days').value !== days) return;
   const s = d.summary;
   const card = (num, lbl, cls = '') => `<div class="stat ${cls}"><div class="num">${num}</div><div class="lbl">${lbl}</div></div>`;
   $('dash-stats').innerHTML = [
@@ -505,6 +506,7 @@ async function loadDashboard() {
     card(hoursText(s.avgResolutionHours), 'Thời gian xử lý TB'),
     card(s.ratingAvg === null ? '—' : `${s.ratingAvg}/5`, `Đánh giá TB (${s.ratingCount})`),
   ].join('');
+  $('dash-daily-title').textContent = 'Ticket mới và ticket đã giải quyết • ' + d.daily.length + ' ngày gần nhất';
   $('dash-daily').innerHTML = dailySvg(d.daily);
   $('dash-status').innerHTML = barsHtml(d.byStatus, (x) => STATUS_TEXT[x.key] || x.key);
   $('dash-category').innerHTML = barsHtml(d.byCategory);

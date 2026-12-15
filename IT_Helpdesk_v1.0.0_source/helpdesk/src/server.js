@@ -4,7 +4,7 @@ const { openDb } = require('./db');
 const { createApp } = require('./app');
 const { seed } = require('./seed');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT ?? 3000);
 // US-09: chu kỳ kiểm tra ticket quá hạn SLA (mặc định 60 giây)
 const ESCALATION_INTERVAL_MS = (Number(process.env.ESCALATION_INTERVAL_SECONDS) || 60) * 1000;
 const root = path.join(__dirname, '..');
@@ -22,8 +22,10 @@ async function escalationTick() {
   }
 }
 
-app.listen(PORT, () => {
-  console.log(`IT Helpdesk đang chạy tại http://localhost:${PORT}`);
+const server = app.listen(PORT, () => {
+  const port = server.address().port;
+  console.log(`IT Helpdesk đang chạy tại http://localhost:${port}`);
+  if (process.send) process.send({ port });
   escalationTick();
   setInterval(escalationTick, ESCALATION_INTERVAL_MS);
 });

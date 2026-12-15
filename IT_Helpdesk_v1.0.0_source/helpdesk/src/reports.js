@@ -65,13 +65,15 @@ function buildDashboard(db, { nowMs, days = 30, timeZone = REPORT_TZ }) {
   const all = db.prepare(`SELECT t.*, tm.name AS team_name FROM tickets t LEFT JOIN teams tm ON tm.id = t.team_id`).all();
   const rows = since ? all.filter((t) => t.created_at >= since) : all;
 
-  // Ticket mới và ticket được giải quyết theo từng ngày (7 hoặc 30 ngày gần nhất, tính cả hôm nay)
-  const seriesDays = days === 7 ? 7 : 30;
+  // For an all-time summary, keep the chart readable with a 30-day activity window.
+  const seriesDays = days || 30;
+  const lastDay = Date.parse(dayKey(nowMs, timeZone) + 'T00:00:00Z');
   const daily = [];
   const index = new Map();
   for (let i = seriesDays - 1; i >= 0; i -= 1) {
-    const key = dayKey(nowMs - i * DAY_MS, timeZone);
-    if (!index.has(key)) { index.set(key, daily.length); daily.push({ date: key, created: 0, resolved: 0 }); }
+    const key = new Date(lastDay - i * DAY_MS).toISOString().slice(0, 10);
+    index.set(key, daily.length);
+    daily.push({ date: key, created: 0, resolved: 0 });
   }
   for (const t of all) {
     const c = index.get(dayKey(Date.parse(t.created_at), timeZone));

@@ -1,0 +1,175 @@
+{
+  "verificationDate": "2026-12-15",
+  "api": {
+    "passed": 32,
+    "failed": 0,
+    "ids": [
+      "TC-01",
+      "TC-02",
+      "TC-03",
+      "TC-04",
+      "TC-05",
+      "TC-06",
+      "TC-07",
+      "TC-08",
+      "TC-09",
+      "TC-10",
+      "TC-11",
+      "TC-12",
+      "TC-13",
+      "TC-14",
+      "TC-15",
+      "TC-16",
+      "TC-17",
+      "TC-18",
+      "TC-19",
+      "TC-20",
+      "TC-21",
+      "TC-22",
+      "TC-23",
+      "TC-24",
+      "TC-25",
+      "TC-26",
+      "TC-27",
+      "TC-28",
+      "TC-29",
+      "TC-30",
+      "TC-31",
+      "TC-32"
+    ]
+  },
+  "browser": {
+    "passedByFlow": [
+      11,
+      13,
+      15,
+      13
+    ],
+    "passed": 52,
+    "failed": 0,
+    "additionalPeriodChecks": [
+      "90-day window shows 180 bars",
+      "all-time totals show an explicitly labeled 30-day activity chart",
+      "switching rapidly retains the most recent selection"
+    ]
+  },
+  "demoReport": {
+    "0": {
+      "tickets": 73,
+      "met": 58,
+      "ratings": 38,
+      "avg": 3.9,
+      "avgHours": 22.5,
+      "chartDays": 30
+    },
+    "7": {
+      "tickets": 20,
+      "met": 18,
+      "ratings": 6,
+      "avg": 4,
+      "avgHours": 22.6,
+      "chartDays": 7
+    },
+    "30": {
+      "tickets": 73,
+      "met": 58,
+      "ratings": 38,
+      "avg": 3.9,
+      "avgHours": 22.5,
+      "chartDays": 30
+    },
+    "90": {
+      "tickets": 73,
+      "met": 58,
+      "ratings": 38,
+      "avg": 3.9,
+      "avgHours": 22.5,
+      "chartDays": 90
+    }
+  },
+  "load": [
+    {
+      "dataset": "verify-2026-12-15",
+      "ticketsInDb": 10000,
+      "scenario": "Agent queue (GET /api/tickets/queue)",
+      "connections": 50,
+      "durationS": 15,
+      "requests": 11951,
+      "reqPerSec": 797,
+      "p50": 56,
+      "p90": 82,
+      "p99": 151,
+      "max": 574,
+      "errors": 0,
+      "non2xx": 0,
+      "avgKB": 38.6
+    },
+    {
+      "dataset": "verify-2026-12-15",
+      "ticketsInDb": 10000,
+      "scenario": "Employee list (GET /api/tickets/mine)",
+      "connections": 50,
+      "durationS": 15,
+      "requests": 6045,
+      "reqPerSec": 403,
+      "p50": 120,
+      "p90": 133,
+      "p99": 181,
+      "max": 1688,
+      "errors": 0,
+      "non2xx": 0,
+      "avgKB": 107.3
+    },
+    {
+      "dataset": "verify-2026-12-15",
+      "ticketsInDb": 10000,
+      "scenario": "Manager dashboard (GET /api/dashboard?days=30)",
+      "connections": 50,
+      "durationS": 15,
+      "requests": 90217,
+      "reqPerSec": 6015,
+      "p50": 7,
+      "p90": 10,
+      "p99": 20,
+      "max": 336,
+      "errors": 0,
+      "non2xx": 0,
+      "avgKB": 3.4
+    },
+    {
+      "dataset": "verify-2026-12-15",
+      "ticketsInDb": 10000,
+      "scenario": "Create ticket (POST /api/tickets, multipart)",
+      "connections": 50,
+      "durationS": 15,
+      "requests": 17506,
+      "reqPerSec": 1167,
+      "p50": 39,
+      "p90": 51,
+      "p99": 90,
+      "max": 185,
+      "errors": 0,
+      "non2xx": 0,
+      "avgKB": 0.7
+    }
+  ],
+  "pdf": {
+    "pages": 65,
+    "chapterPages": [
+      3,
+      63
+    ],
+    "appendicesStart": 64,
+    "embeddedFonts": [
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ]
+  },
+  "jira": {
+    "issues": 31,
+    "backlogExportRows": 29,
+    "activeSprints": 1,
+    "futureSprints": 1,
+    "closedSprints": 0
+  }
+}

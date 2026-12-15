@@ -134,6 +134,13 @@ describe('US-11 Dashboard quản lý', () => {
     const week = (await call(mgr, '/api/dashboard?days=7')).body;
     assert.equal(week.daily.length, 7);
     assert.equal(week.summary.total, 4);
+    const quarter = (await call(mgr, '/api/dashboard?days=90')).body;
+    assert.equal(quarter.daily.length, 90);
+    assert.equal(new Set(quarter.daily.map((day) => day.date)).size, 90);
+    assert.equal(quarter.daily.reduce((total, day) => total + day.created, 0), 5);
+    const all = (await call(mgr, '/api/dashboard?days=0')).body;
+    assert.equal(all.daily.length, 30);
+
   });
 
   it('TC-28 Điểm đánh giá trung bình và phân bố 1–5 sao', async () => {

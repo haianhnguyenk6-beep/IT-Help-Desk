@@ -37,16 +37,18 @@ npm start
 
 Lần chạy đầu tự tạo database `data/helpdesk.db` và tài khoản demo. Database tạo từ Sprint 1 hoặc 2 được tự động nâng cấp (thêm nhóm, tính hạn SLA cho ticket cũ, lấy thời điểm giải quyết từ lịch sử), không mất dữ liệu.
 
-| Vai trò | Email | Nhóm | Mật khẩu |
-| --- | --- | --- | --- |
-| Nhân viên | an.nguyen@helpdesk.local | | Helpdesk@123 |
-| Nhân viên | binh.tran@helpdesk.local | | Helpdesk@123 |
-| Agent | agent.cuong@helpdesk.local | Nhóm Phần cứng | Helpdesk@123 |
-| Agent | agent.hoa@helpdesk.local | Nhóm Phần mềm | Helpdesk@123 |
-| Agent | agent.khanh@helpdesk.local | Nhóm Mạng | Helpdesk@123 |
-| Agent | agent.lan@helpdesk.local | Nhóm Tài khoản | Helpdesk@123 |
-| Trưởng nhóm | lead.dung@helpdesk.local | Tất cả nhóm | Helpdesk@123 |
-| Quản lý IT | manager.hai@helpdesk.local | | Helpdesk@123 |
+| Vai trò | Email demo | Nhóm |
+| --- | --- | --- |
+| Nhân viên | an.nguyen@helpdesk.local | |
+| Nhân viên | binh.tran@helpdesk.local | |
+| Agent | agent.cuong@helpdesk.local | Nhóm Phần cứng |
+| Agent | agent.hoa@helpdesk.local | Nhóm Phần mềm |
+| Agent | agent.khanh@helpdesk.local | Nhóm Mạng |
+| Agent | agent.lan@helpdesk.local | Nhóm Tài khoản |
+| Trưởng nhóm | lead.dung@helpdesk.local | Tất cả nhóm |
+| Quản lý IT | manager.hai@helpdesk.local | |
+
+Để xem thông tin đăng nhập mẫu từ mã nguồn của nhóm, chạy `node -e "console.log(require('./src/seed').DEMO_PASSWORD)"` trong thư mục `helpdesk`.
 
 Muốn làm lại từ đầu: dừng server (Ctrl + C), xóa thư mục `data/` và `uploads/`.
 
@@ -85,17 +87,13 @@ npm start
 Quản lý IT vào thẳng trang **Báo cáo**; trưởng nhóm mở từ menu. Chọn kỳ 7, 30, 90 ngày hoặc toàn bộ (tính theo ngày tạo ticket):
 
 - Thẻ chỉ số: số ticket, đang mở, đang quá hạn, đã giải quyết, tỉ lệ đúng SLA, thời gian xử lý trung bình, đánh giá trung bình.
-- Biểu đồ ticket mới / đã giải quyết theo ngày (giờ Việt Nam, đổi bằng biến `REPORT_TZ`), số ticket theo trạng thái, danh mục, mức ưu tiên, phân bố đánh giá.
+- Biểu đồ ticket mới / đã giải quyết theo 7, 30 hoặc 90 ngày. Khi xem toàn bộ, bảng số liệu gồm tất cả ticket còn biểu đồ hoạt động hiển thị 30 ngày gần nhất (giờ Việt Nam, đổi bằng biến `REPORT_TZ`), số ticket theo trạng thái, danh mục, mức ưu tiên, phân bố đánh giá.
 - Bảng theo nhóm hỗ trợ; nút **Tải CSV** xuất danh sách ticket trong kỳ (có chống CSV injection).
 - Số liệu được lưu tạm tối đa 1 phút và tính lại ngay khi có ticket thay đổi.
 
-Dữ liệu demo cho dashboard (89 ticket giả lập trong 30 ngày, đi qua đúng các API của hệ thống):
+Để tái hiện dashboard trong slide, dừng máy chủ đang dùng cổng 3000, chạy `npm run demo:report` rồi mở <http://127.0.0.1:3000>. Chế độ này dùng SQLite trong bộ nhớ và hộp thư demo. Mỗi lần khởi động sẽ dựng lại mẫu tại mốc kiểm tra 14/12/2026. Trước khi thêm phiếu mới, kỳ 30 ngày có 73 phiếu, 58 phiếu đúng SLA và 38 lượt đánh giá. Kỳ 7 ngày có 20 phiếu.
 
-```bash
-npm run demo            # tạo data/demo.db
-set DB_FILE=data/demo.db
-npm start
-```
+Nếu muốn thử dữ liệu theo ngày hiện tại, chạy `npm run demo` để tạo lại `data/demo.db`. Khởi động bằng `DB_FILE=data/demo.db npm start` trên macOS/Linux, `set DB_FILE=data/demo.db` rồi `npm start` trong Windows CMD, hoặc `$env:DB_FILE='data/demo.db'` rồi `npm start` trong PowerShell. Số phiếu ở chế độ này phụ thuộc ngày chạy.
 
 ## Thử tải (R-6)
 
