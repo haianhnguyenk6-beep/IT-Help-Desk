@@ -1,0 +1,14 @@
+﻿Story,Jira,Epic,Increment in team plan,Points,Scope,Acceptance criterion,Cases
+US-01,SCRUM-13,SCRUM-26,1,3,Sign in and open the workspace for the user's role,Valid demo credentials open the appropriate home page. Incorrect credentials are rejected.,TC-01–02
+US-02,SCRUM-14,SCRUM-27,1,5,Submit a categorized support request,A complete ticket receives a unique code. Missing title is rejected and the ticket count is unchanged.,TC-03–04
+US-03,SCRUM-15,SCRUM-27,1,3,Track my submitted tickets,"An employee sees their own tickets, statuses and assigned technicians. Other employees' requests do not appear.","TC-05–06, TC-31"
+US-04,SCRUM-16,SCRUM-28,1,3,Claim the next ticket from a team's priority queue,Urgent tickets appear first. A technician who takes a new ticket becomes its assignee.,TC-07–08
+US-05,SCRUM-17,SCRUM-28,2,5,Route a ticket by category and reassign its team,A category routes a ticket to the matching team. A lead may move it to another team's queue; active work uses the current resolution state.,"TC-09–11, TC-32"
+US-06,SCRUM-18,SCRUM-28,2,3,Update ticket status and record the resolution,Only permitted roles can transition a ticket. Resolving requires a note and the history records the transition.,TC-12–14
+US-07,SCRUM-19,SCRUM-27,2,5,Notify the requester of status changes,A transition by another actor generates a notification. A mail delivery error does not undo the ticket update.,TC-15–16
+US-08,SCRUM-20,SCRUM-29,3,5,Track the SLA deadline by priority,"Tickets show the appropriate deadline, at-risk and overdue state. Resolution stops the clock and reopening resumes tracking.","TC-17–19, TC-24, TC-32"
+US-09,SCRUM-21,SCRUM-29,3,5,Escalate overdue open tickets once,"An overdue ticket is flagged, logged and escalated once. The SLA overview is restricted to the authorized roles.","TC-20–21, TC-24"
+US-10,SCRUM-22,SCRUM-30,3,2,Rate a completed resolution,Only the requester can give one 1–5 star rating after closure.,TC-22–23
+US-11,SCRUM-23,SCRUM-30,4,8,Review resolution statistics and export tickets,"Authorized leads and managers can filter metrics, inspect the team breakdown and export CSV. Reassigned open tickets are excluded from resolved totals.",TC-25–32
+US-12,SCRUM-24,SCRUM-31,Deferred,8,Search a self-service knowledge base,Proposed after the MVP. Validate search and article visibility with the PO before development.,Deferred
+US-13,SCRUM-25,SCRUM-31,Deferred,13,Classify tickets with AI assistance,Proposed after the MVP. Split scope and define evaluation data with the PO before development.,Deferred

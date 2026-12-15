@@ -1,0 +1,248 @@
+Historical team report extract. See final report for corrections.
+
+2.5.2. Sprint 2
+2.5.2.1. Goal and plan
+  Sprint              Sprint Goal                    Start               End           Points      Progress
+            Tickets reach the right team
+ Sprint 2   automatically, agents update        18/11/2026        28/11/2026             13          100%
+            status, requesters receive email
+    User story                     Goal for the user                    Owners           Points     Effort (h)
+US-05 Automatic
+                       Each ticket reaches the right team           BE, FE, SM                5         10
+assignment
+US-06 Update
+                   Requesters see what was done                     PO, BE, FE, SM            3         11
+status and comment
+US-07 Email
+                       Requesters are told about every change       PO, BE, FE, SM            5         10
+notification
+                                Table 2.17. Sprint Planning for Sprint 2
+
+ Product Backlog
+                                       Sprint task                         Owner          Hours       Status
+      item
+                      Teams, category rules, upgrade of the
+US-05 Automatic                                                        Back-end dev           3        Done
+                      Sprint 1 database
+assignment
+                      Team queue and reassignment APIs                 Back-end dev           2        Done
+                                                   25
+
+ Product Backlog
+                                    Sprint task                        Owner      Hours   Status
+      item
+                    Team queue page, team filter, reassign
+                                                                  Front-end dev     3     Done
+                    form
+                    Tests TC-09 to TC-11                          SM (tester)       2     Done
+                    Ticket detail wireframe                       PO (UI/UX)        2     Done
+                    Status API, transition rules, history         Back-end dev      2     Done
+US-06 Update       Comment API                                  Front-end dev       1     Done
+status and comment Ticket detail page: info, history, comments,
+                                                                Front-end dev       4     Done
+                   update
+                    Tests TC-12 to TC-14                          SM (tester)       2     Done
+                    Email service spike (first day)               Back-end dev      2     Done
+                    Mail module; a failure never blocks the
+                                                                  Back-end dev      2     Done
+US-07 Email         status change
+notification        Notification email template                   PO (UI/UX)        1     Done
+                    Outbox API and page                           Front-end dev     3     Done
+                    Tests TC-15, TC-16                            SM (tester)       2     Done
+                    Re-plan, import the risk register into Jira   SM (tester)       2     Done
+                    Regression TC-01 to TC-08                     SM (tester)       1     Done
+Shared
+                    Backlog, README, demo preparation             PO                4     Done
+                    Weekly report                                 SM (tester)       2     Done
+Total                                                                              40
+                Table 2.18. Product Backlog for Sprint 2 (updated 28/11/2026)
+2.5.2.2. User scenarios
+– US-05: As a team lead, I want tickets to be assigned automatically by category so
+that each ticket reaches the right team.
+Feature: Automatic assignment by category
+Scenario: Ticket routed to its team
+   Given category Hardware belongs to the Hardware team
+   When an employee creates a Hardware ticket
+   Then the ticket appears in the Hardware team's queue
+Scenario: Other teams cannot take it
+   Given a Network agent is logged in
+   When the agent opens the queue or tries to take the Hardware ticket
+   Then the ticket is not shown and taking it is refused
+Scenario: Misfiled ticket moved
+   Given a Wi-Fi problem was filed under Hardware
+   When the team lead moves it to the Network team
+                                               26
+
+   Then the ticket leaves the Hardware queue, enters the Network queue and the move is
+recorded in its history
+– US-06: As a helpdesk agent, I want to update the status and add comments so that
+the requester stays informed.
+Feature: Update status and comment
+Scenario: Ticket resolved with a note
+   Given the agent is working on a ticket assigned to them
+   When the agent changes the status to Resolved with a note
+        Field                                             Value
+New status            Resolved
+Note                  Replaced the toner cartridge, printer works
+   Then the requester sees the new status and the note
+Scenario: Note missing
+   Given the agent is working on a ticket
+   When the agent tries to resolve it without a note
+   Then the change is refused with a message
+Scenario: Requester confirms
+Given the ticket is Resolved
+   When the requester presses "Close"
+   Then the ticket is Closed
+– US-07: As an employee, I want to receive an email when my ticket status changes
+so that I do not have to check the system.
+Feature: Email notification
+Scenario: Email on status change
+   Given an agent changes the status of a ticket
+When the change is saved
+   Then the requester receives an email with the ticket code, the new status and the note
+Scenario: Mail server down
+   Given the mail server returns an error
+   When an agent takes the ticket
+   Then the status still changes and the email is recorded as failed with its reason
+                                             27
+
+2.5.2.3. Feature development by user story
+– US-05: Automatic assignment by category
++ Task: Route every ticket to the support team of its category.
++ Description:
+   – Add four teams (Hardware, Software, Network, Accounts) and a category_rules
+     table
+  – Upgrade a Sprint 1 database automatically and assign old tickets to teams
+  – Queue shows only the agent's team; team leads filter by team and reassign
+  – Tests TC-09 to TC-11
++ User interface design:
+
+
+
+
+          Figure 2.14. Hardware team queue: the agent sees only Hardware tickets
+                                            28
+
+
+
+
+            Figure 2.15. A team lead moves a misfiled ticket to the Network team
++ Logic design:
+
+
+
+
+                           Figure 2.16. Routing logic for US-05
+                                                  29
+
++ Test cases:
+              Test case                                 Expected result                  Status
+TC-09 Employee creates a Hardware
+                                        Ticket appears in the Hardware queue              Pass
+ticket
+TC-10 Network agent opens the queue
+                                    Ticket not visible; taking it refused                 Pass
+and tries to take a Hardware ticket
+TC-11 Team lead moves a misfiled
+                                        Ticket moves queue; agents cannot move tickets    Pass
+ticket to Network
+                      Table 2.19. Test cases of US-05 (updated 28/11/2026)
+– US-06: Update status and comment
++ Task: Let agents move a ticket through a fixed workflow and talk to the requester.
++ Description:
+   – Ticket detail page with information, history and comments
+  – Status API checking the transition table, the user's relation to the ticket and the note
+  – Every change stored in ticket_events
+  – Tests TC-12 to TC-14
++ User interface design:
+
+
+
+
+                          Figure 2.17. An agent resolves a ticket with a note
+                                              30
+
+
+
+
+             Figure 2.18. The requester sees the result and replies with a comment
++ Logic design:
+
+
+
+
+                  Figure 2.19. Ticket states and who may change them (US-06)
++ Test cases:
+              Test case                              Expected result                 Status
+TC-12 Agent resolves with a note;
+                                    Requester sees status and note; ticket Closed     Pass
+requester closes
+TC-13 Agent who is not assigned
+                                    Refused (403)                                     Pass
+changes the status
+TC-14 New to Resolved; resolve
+                                    All three refused with a clear message            Pass
+without note; empty comment
+                     Table 2.20. Test cases of US-06 (updated 28/11/2026)
+– US-07: Email notification on status change
++ Task: Email the requester whenever someone else changes the ticket's status.
++ Description:
+   – Two-hour spike on the first day to test the email library
+   – Mail module: SMTP when configured, otherwise a demo outbox
+   – Sending wrapped in try/catch; failures recorded, never blocking the update
+   – Outbox page for team leads and the manager
+                                              31
+
+  – Tests TC-15, TC-16
++ User interface design:
+
+
+
+
+          Figure 2.20. Email outbox with the two notifications sent to the requester
++ Logic design:
+
+
+
+
+                           Figure 2.21. Notification logic for US-07
+                                                       32
+
++ Test cases:
+                Test case                                      Expected result                       Status
+TC-15 Agent takes and resolves a             Requester gets two emails with code, status and
+                                                                                                      Pass
+ticket                                       note; employees cannot open the outbox
+TC-16 Mail server fails when the             Status still changes; email recorded as failed with
+                                                                                                      Pass
+agent takes a ticket                         its reason
+                       Table 2.21. Test cases of US-07 (updated 28/11/2026)
+2.5.2.4. Version evaluation
+   User story                        Result at review                             Verified by        Status
+                    Automatic routing; team-only queues;
+US-05                                                                        TC-09 to TC-11           Done
+                    reassignment by team lead
+                    Workflow with required notes; history and
+US-06                                                                        TC-12 to TC-14           Done
+                    comments
+                    Email at each change; failure does not block
+US-07                                                                        TC-15, TC-16             Done
+                    updates
+                            Table 2.22. Sprint Review 2 (updated 28/11/2026)
+
+   Category                                                    Content
+                    3 of 3 stories done (13 of 13 points); 16 of 16 tests passed including
+                    Sprint 1 regression
+Went well
+                    The email spike reduced risk R-4 from 12 to 6; routing reduced R-1 from 12 to 8
+                    A ticket now completes its full life cycle, from submission to closure
+                    Regression test TC-07 failed after US-05 because agents now see only their own
+To adjust           team: an intended change that the old test did not reflect
+                    Two more layout defects (BUG-03, BUG-04) were found only in screenshots
+                    Update the test data of TC-07 and record a new risk R-7 (regression when
+                    requirements change)
+Actions
+                    Run the full suite before every Sprint Review
+                    Commit 12 points in Sprint 3 to leave time for the Jira risk dashboard
+                                   Table 2.23. Evaluation of Sprint 2
+

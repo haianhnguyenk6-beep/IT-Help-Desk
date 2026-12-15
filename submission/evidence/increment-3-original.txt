@@ -1,0 +1,258 @@
+Historical team report extract. See final report for corrections.
+
+2.5.3. Sprint 3
+2.5.3.1. Goal and plan
+  Sprint              Sprint Goal                      Start              End          Points      Progress
+            Tickets are tracked against
+            SLA, overdue tickets are
+ Sprint 3                                         28/11/2026        28/11/2026           12         100%
+            escalated, requesters rate the
+            result
+    User story                     Goal for the user                     Owners          Points    Effort (h)
+US-08 SLA timer       Team leads see which tickets are at risk PO, BE, FE, SM                 5       13
+US-09 Escalate
+                      No overdue ticket is forgotten                 PO, BE, FE, SM           5       14
+overdue tickets
+US-10 Rate the
+                      IT receives feedback                           BE, FE, SM               2        4
+resolution
+                                Table 2.24. Sprint Planning for Sprint 3
+                                                   33
+
+ Product Backlog
+                                     Sprint task                       Owner      Hours   Status
+      item
+                     Acceptance criteria US-08 to US-10, SLA
+                                                                  PO                2     Done
+                     rules agreed
+                     SLA badge design, SLA page wireframe         PO (UI/UX)        2     Done
+                     Due and resolution time columns; upgrade
+                                                                  Back-end dev      2     Done
+                     of the Sprint 2 database
+US-08 SLA timer      SLA state and remaining time in the ticket
+                                                                  Back-end dev      2     Done
+                     API
+                     SLA column in queue, My tickets and
+                                                                  Front-end dev     3     Done
+                     detail page
+                     Tests TC-17 to TC-19 with a simulated
+                                                                  SM (tester)       2     Done
+                     clock
+                     Overdue check every minute, escalate once,
+                                                                Back-end dev        3     Done
+                     history
+                     Escalation email to team leads               Back-end dev      1     Done
+
+US-09 Escalate       Escalation email template                    PO (UI/UX)        1     Done
+overdue tickets      SLA page API and summary figures             Back-end dev      2     Done
+                     SLA page: cards, table, run-now button       Front-end dev     4     Done
+                     Auto-refresh every minute, phone check       Front-end dev     1     Done
+                     Tests TC-20, TC-21, TC-24                    SM (tester)       2     Done
+                     Rating API and rules                         Back-end dev      1     Done
+US-10 Rate the
+                     Star rating form on the detail page          Front-end dev     2     Done
+resolution
+                     Tests TC-22, TC-23                           SM (tester)       1     Done
+                     Re-plan, update the risk register            SM (tester)       1     Done
+                     Jira risk management dashboard               SM (tester)       2     Done
+                     Regression TC-01 to TC-16, screenshot
+Shared                                                            SM (tester)       1     Done
+                     review
+                     Backlog, README, demo                        PO                3     Done
+                     Weekly report                                SM (tester)       2     Done
+Total                                                                              40
+                  Table 2.25. Product Backlog for Sprint 3 (updated 28/11/2026)
+2.5.3.2. User scenarios
+– US-08: As a team lead, I want an SLA timer for each priority level so that urgent
+tickets are handled on time.
+Feature: SLA timer by priority
+Scenario: Due time shown
+   Given High priority has a 4-hour SLA
+   When a High ticket is created
+   Then its due time is 4 hours later and it shows "4 hours left"
+Scenario: At risk
+                                               34
+
+   Given a High ticket was created 3.5 hours ago
+When anyone opens it
+   Then it is At risk with "30 minutes left"
+Scenario: Overdue
+   Given a Critical ticket (2-hour SLA) is unresolved after 2 hours 1 minute
+   When an agent opens the queue
+   Then the ticket is marked "Overdue by 1 minute"
+Scenario: Clock stops
+   Given a ticket is resolved before its due time
+When time passes
+   Then it stays Met; a ticket resolved late is Breached
+– US-09: As a team lead, I want overdue tickets to be escalated automatically so that
+no ticket is forgotten.
+Feature: Escalate overdue tickets
+Scenario: Escalation
+   Given a Critical ticket is 10 minutes overdue
+   When the escalation check runs
+   Then the ticket is marked ESC, the history records the escalation and every team lead
+receives an email
+Scenario: No duplicate
+   Given the ticket was already escalated
+   When the check runs again
+   Then no second email is sent
+– US-10: As an employee, I want to rate the resolution of my ticket so that IT can
+improve its service.
+Feature: Rate the resolution
+Scenario: Rating saved
+   Given the requester's ticket is Closed
+   When the requester gives stars and a comment
+           Field                                           Value
+Stars                       5
+Comment                     Fast and helpful, thank you
+   Then the rating is saved, shown on the ticket and recorded in its history
+Scenario: Rating refused
+   Given the ticket is not closed, or was already rated, or the user is not the requester
+   When a rating is submitted
+                                              35
+
+   Then the rating is refused
+2.5.3.3. Feature development by user story
+– US-08: SLA timer by priority
++ Task: Give every ticket a due time and show how much time is left.
++ Description:
+   – Store the due time at creation: Critical 2 h, High 4 h, Medium 24 h, Low 72 h
+  – Compute the SLA state (On track, At risk, Overdue, Met, Breached) for every ticket
+    returned by the API
+  – Show the SLA in the queue, My tickets and the detail page
+  – Tests with a simulated clock that moves time forward
++ User interface design:
+
+
+
+
+     Figure 2.22. Queue with SLA column: a projector ticket is At risk with 45 minutes left
+                                        36
+
+
+
+
+Figure 2.23. Detail of an overdue ticket: due time, SLA badge, escalation in history
+                                                   37
+
++ Logic design:
+
+
+
+
+                               Figure 2.24. SLA state logic for US-08
++ Test cases:
+              Test case                                   Expected result                    Status
+TC-17 High ticket created; 3.5 hours     Due time = created + 4 h, "4 hours left"; then At
+                                                                                              Pass
+pass                                     risk with 30 minutes left
+TC-18 Critical ticket unresolved after
+                                         "Overdue by 1 minute" in the queue                   Pass
+2 h 1 min
+TC-19 Medium resolved after 2 h;
+                                         First Met (clock stops); second Breached             Pass
+Critical resolved after 3 h
+                       Table 2.26. Test cases of US-08 (updated 28/11/2026)
+                                               38
+
+– US-09: Escalate overdue tickets
++ Task: Alert team leads automatically when a ticket becomes overdue.
++ Description:
+   – Timer in the server: check every 60 seconds and once at start-up
+  – Mark each overdue ticket as escalated exactly once and add a history entry
+  – Email every team lead
+  – SLA page with summary cards and a "check now" button
+  – Tests TC-20, TC-21, TC-24
++ User interface design:
+
+
+
+
+ Figure 2.25. SLA monitoring page after escalation: the overdue Critical ticket is first with an
+                                          ESC tag
+                                               39
+
+
+
+
+                     Figure 2.26. Escalation email received by the team lead
++ Logic design:
+
+
+
+
+                           Figure 2.27. Escalation sequence for US-09
++ Test cases:
+              Test case                               Expected result                      Status
+TC-20 Critical ticket 10 minutes     Escalated, in history, email to team lead saying 10
+                                                                                            Pass
+overdue; escalation runs             minutes overdue
+TC-21 Escalation runs twice; one     No second escalation; those two not escalated; one
+                                                                                            Pass
+ticket in time, one resolved         email per ticket
+TC-24 Team lead, employee and        Overdue first, summary figures; employee refused,
+                                                                                            Pass
+manager open the SLA page            manager allowed
+                      Table 2.27. Test cases of US-09 (updated 28/11/2026)
+                                             40
+
+– US-10: Rate the resolution
++ Task: Let requesters rate a closed ticket once.
++ Description:
+   – Rating API: only the requester, only when Closed, only once, 1–5 stars, comment up
+     to 500 characters
+  – Star rating form on the ticket detail page
+  – Tests TC-22, TC-23
++ User interface design:
+
+
+
+
+          Figure 2.28. Rating form before sending: sending without stars is blocked
+                                                     41
+
+
+
+
+                   Figure 2.29. A 5-star rating with comment saved on the ticket
++ Logic design: the rating, comment and time are stored on the ticket (rating,
+rating_comment, rated_at) and a 'rated' entry is added to ticket_events.
++ Test cases:
+                Test case                                   Expected result                        Status
+TC-22 Requester rates a closed ticket
+                                          Saved and shown; in history; cannot rate again             Pass
+5 stars with a comment
+TC-23 Rate before closing, as another
+                                      Refused (400, 403, 400, 409)                                   Pass
+user, with 6 stars, twice
+                       Table 2.28. Test cases of US-10 (updated 28/11/2026)
+2.5.3.4. Version evaluation
+   User story                        Result at review                           Verified by          Status
+                    Due time and SLA state everywhere a ticket is
+US-08                                                                      TC-17 to TC-19            Done
+                    listed
+                                                                           TC-20, TC-21, TC-
+US-09               One escalation per overdue ticket; SLA page                                      Done
+                                                                           24
+US-10               Rating once after closure                              TC-22, TC-23              Done
+                            Table 2.29. Sprint Review 3 (updated 28/11/2026)
+
+   Category                                                 Content
+                    3 of 3 stories done (12 of 12 points); 24 of 24 tests passed; the 16 older tests passed
+                    without changes
+Went well
+                    A simulated clock made hours and days of SLA time testable in seconds
+                    The highest risk, R-2 (score 15), fell to 10 and became Mitigated
+                    One layout defect (BUG-05) on the SLA page
+To adjust
+                    Escalation only runs while the server is up: a new risk R-8
+                                                     42
+
+   Category                                                  Content
+                   Run the overdue check at start-up so missed escalations are caught up (covered by
+                   TC-21)
+Actions
+                   Commit only US-11 (8 points) in Sprint 4 to leave time for load testing, regression
+                   and the final report
+                                    Table 2.30. Evaluation of Sprint 3
+

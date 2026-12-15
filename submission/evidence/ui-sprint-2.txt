@@ -1,0 +1,13 @@
+PASS  UI TC-09 tạo ticket báo đã chuyển Nhóm Phần cứng
+PASS  UI TC-09/10 hàng đợi kỹ thuật viên A chỉ có ticket Nhóm Phần cứng
+PASS  UI TC-11 trưởng nhóm chuyển sang Nhóm Mạng
+PASS  UI ticket Wi-Fi đã rời hàng đợi Nhóm Phần cứng
+PASS  UI TC-14 thiếu ghi chú khi Resolved bị chặn
+PASS  UI TC-12/15 Resolved và báo đã gửi email
+PASS  UI TC-12 người gửi thấy Đã giải quyết
+PASS  UI TC-12 người gửi thấy ghi chú của agent
+PASS  UI người gửi xác nhận đóng ticket
+PASS  UI TC-11 Nhóm Mạng nhận được ticket Wi-Fi
+PASS  UI TC-15 hộp thư có email thông báo
+PASS  Trang chi tiết ticket trên điện thoại không tràn ngang
+PASS  Không có lỗi JavaScript

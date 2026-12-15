@@ -1,0 +1,13 @@
+PASS  Quản lý vào thẳng trang Báo cáo
+PASS  7 thẻ chỉ số, tổng khớp API
+PASS  Tỉ lệ đúng SLA khớp API
+PASS  Biểu đồ 30 ngày có 60 cột
+PASS  Bảng 4 nhóm
+PASS  Đổi sang 7 ngày: 14 cột, tổng khớp API
+PASS  Tải CSV: tên file và số dòng
+PASS  Trưởng nhóm có menu Báo cáo
+PASS  Trưởng nhóm mở được Báo cáo
+PASS  Nhân viên không có menu và không mở được Báo cáo
+PASS  Agent gọi API dashboard bị từ chối 403
+PASS  Báo cáo trên điện thoại không tràn ngang
+PASS  Không có lỗi JavaScript

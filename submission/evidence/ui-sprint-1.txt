@@ -1,0 +1,11 @@
+PASS  UI TC-02 sai mật khẩu hiện lỗi
+PASS  UI TC-01 employee vào Ticket của tôi
+PASS  UI TC-04 thiếu tiêu đề hiện lỗi
+PASS  UI TC-03 tạo ticket có mã và New
+PASS  UI TC-05 nhân viên A thấy đúng 3 ticket của mình
+PASS  UI TC-06 nhân viên B không thấy ticket của nhân viên A
+PASS  UI TC-07 hàng đợi sắp xếp theo ưu tiên
+PASS  UI TC-08 nhận xử lý → In Progress, rời hàng đợi
+PASS  UI nhân viên B thấy ticket đã In Progress
+PASS  Màn hình điện thoại không bị tràn ngang (trang đăng nhập)
+PASS  Không có lỗi JavaScript

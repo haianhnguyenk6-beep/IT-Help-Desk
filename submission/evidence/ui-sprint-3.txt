@@ -1,0 +1,15 @@
+PASS  UI TC-17 hàng đợi hiện cột SLA
+PASS  UI TC-19 giải quyết trước hạn → Đạt SLA
+PASS  UI TC-24 ticket quá hạn xếp đầu trang SLA
+PASS  UI TC-20 kiểm tra quá hạn → escalation 1 ticket
+PASS  UI TC-20 nhãn ESC trên ticket quá hạn
+PASS  UI TC-21 chạy lại không escalation trùng
+PASS  UI TC-20 lịch sử ghi nhận escalation
+PASS  UI TC-20 email escalation gửi trưởng nhóm
+PASS  UI nhân viên thấy SLA trong Ticket của tôi
+PASS  UI TC-22 sau khi đóng hiện form đánh giá
+PASS  UI TC-23 gửi đánh giá khi chưa chọn sao bị chặn
+PASS  UI TC-22 đánh giá 5/5 hiển thị
+PASS  UI quản lý mở Theo dõi SLA, thấy đánh giá 5/5 và 1/1 đúng hạn
+PASS  Trang Theo dõi SLA trên điện thoại không tràn ngang
+PASS  Không có lỗi JavaScript

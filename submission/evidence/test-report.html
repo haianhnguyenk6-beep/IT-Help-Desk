@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Project 8 verification results</title><style>body{max-width:57rem;margin:3rem auto;padding:0 1.25rem;color:#18383d;font:1rem/1.55 system-ui,sans-serif}h1,h2{line-height:1.15}summary{cursor:pointer;font-weight:700;padding:.65rem 0;color:#075e59}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #ddd;padding:.35rem}li{padding:.15rem 0}</style><main><h1>Project 8 verification results</h1><p>Run on 14 December 2026. The public report contains the assertion labels and results from the API and browser logs. The full offline Playwright interface is included in the submission ZIP.</p><h2>32 HTTP/API cases and 52 browser checks passed</h2><details open><summary>HTTP/API results</summary><table><tr><th>Case</th><th>Assertion</th><th>Result</th></tr>
+<tr><td>TC-01</td><td>Đăng nhập bằng tài khoản employee hợp lệ → vào trang của employee</td><td>Pass</td></tr>
+<tr><td>TC-02</td><td>Đăng nhập với mật khẩu sai → báo lỗi, không vào được hệ thống</td><td>Pass</td></tr>
+<tr><td>TC-03</td><td>Điền đủ thông tin, đính kèm ảnh, bấm Gửi → ticket có mã số, trạng thái New</td><td>Pass</td></tr>
+<tr><td>TC-04</td><td>Bỏ trống tiêu đề, bấm Gửi → báo thiếu thông tin, không tạo ticket</td><td>Pass</td></tr>
+<tr><td>TC-05</td><td>Employee A gửi 2 ticket → thấy đúng 2 ticket với mã, tiêu đề, trạng thái, ngày tạo</td><td>Pass</td></tr>
+<tr><td>TC-06</td><td>Employee B mở Ticket của tôi → không thấy ticket của Employee A</td><td>Pass</td></tr>
+<tr><td>TC-07</td><td>Có ticket High và Low → ticket High hiển thị trước ticket Low</td><td>Pass</td></tr>
+<tr><td>TC-08</td><td>Agent bấm Nhận xử lý → ticket chuyển In Progress, gán cho agent, rời hàng đợi New</td><td>Pass</td></tr>
+<tr><td>TC-09</td><td>Nhân viên tạo ticket Phần cứng → ticket vào hàng đợi Nhóm Phần cứng</td><td>Pass</td></tr>
+<tr><td>TC-10</td><td>Agent Nhóm Mạng không thấy và không nhận được ticket Phần cứng</td><td>Pass</td></tr>
+<tr><td>TC-11</td><td>Ticket bị phân sai nhóm → trưởng nhóm chuyển sang Nhóm Mạng, ticket rời hàng đợi cũ</td><td>Pass</td></tr>
+<tr><td>TC-12</td><td>Agent đang xử lý đổi sang Resolved kèm ghi chú → người gửi thấy trạng thái và ghi chú mới</td><td>Pass</td></tr>
+<tr><td>TC-13</td><td>Agent không được giao ticket thì không đổi được trạng thái</td><td>Pass</td></tr>
+<tr><td>TC-14</td><td>Chuyển trạng thái sai quy trình hoặc thiếu ghi chú → bị từ chối, bình luận trống bị từ chối</td><td>Pass</td></tr>
+<tr><td>TC-15</td><td>Agent đổi trạng thái → người gửi nhận email có mã ticket và trạng thái mới</td><td>Pass</td></tr>
+<tr><td>TC-16</td><td>Máy chủ email lỗi → trạng thái vẫn được cập nhật, email ghi nhận lỗi</td><td>Pass</td></tr>
+<tr><td>TC-17</td><td>Tạo ticket High → hạn xử lý = lúc tạo + 4 giờ, hiển thị thời gian còn lại</td><td>Pass</td></tr>
+<tr><td>TC-18</td><td>Ticket Critical (2 giờ) chưa giải quyết sau 2 giờ 1 phút → đánh dấu Quá hạn ở hàng đợi</td><td>Pass</td></tr>
+<tr><td>TC-19</td><td>Giải quyết trước hạn → Đạt SLA, đồng hồ dừng; giải quyết sau hạn → Trễ SLA</td><td>Pass</td></tr>
+<tr><td>TC-20</td><td>Ticket quá hạn → hệ thống escalation, ghi lịch sử, gửi email cho trưởng nhóm</td><td>Pass</td></tr>
+<tr><td>TC-21</td><td>Chạy escalation lần hai → không gửi trùng; ticket còn hạn hoặc đã giải quyết thì không escalation</td><td>Pass</td></tr>
+<tr><td>TC-22</td><td>Người gửi đánh giá 5 sao kèm nhận xét sau khi đóng → lưu và hiển thị</td><td>Pass</td></tr>
+<tr><td>TC-23</td><td>Quy tắc đánh giá: chưa đóng, người khác, đánh giá lần hai, số sao sai → bị từ chối</td><td>Pass</td></tr>
+<tr><td>TC-24</td><td>Trưởng nhóm xem SLA: ticket quá hạn xếp đầu, có số liệu tổng hợp; nhân viên không xem được</td><td>Pass</td></tr>
+<tr><td>TC-25</td><td>Quản lý xem số ticket theo trạng thái, danh mục, mức ưu tiên; lọc theo kỳ</td><td>Pass</td></tr>
+<tr><td>TC-26</td><td>Tỉ lệ đúng SLA, thời gian xử lý trung bình và số ticket quá hạn, tính chung và theo nhóm</td><td>Pass</td></tr>
+<tr><td>TC-27</td><td>Biểu đồ theo ngày: đủ số ngày, ngày tính theo giờ Việt Nam</td><td>Pass</td></tr>
+<tr><td>TC-28</td><td>Điểm đánh giá trung bình và phân bố 1–5 sao</td><td>Pass</td></tr>
+<tr><td>TC-29</td><td>Chỉ quản lý và trưởng nhóm xem được; kỳ không hợp lệ bị từ chối</td><td>Pass</td></tr>
+<tr><td>TC-30</td><td>Xuất CSV: một dòng mỗi ticket, đúng cột SLA, chống CSV injection</td><td>Pass</td></tr>
+<tr><td>TC-31</td><td>Ticket của tôi trả tối đa 200 ticket gần nhất kèm tổng số; dashboard cập nhật ngay khi dữ liệu đổi</td><td>Pass</td></tr>
+<tr><td>TC-32</td><td>Reassigning a resolved ticket restarts its SLA and removes it from resolved statistics and CSV</td><td>Pass</td></tr>
+</table></details>
+<details><summary>Browser journey 1 · 11 checks passed</summary><ul>
+<li>PASS  UI TC-02 sai mật khẩu hiện lỗi</li>
+<li>PASS  UI TC-01 employee vào Ticket của tôi</li>
+<li>PASS  UI TC-04 thiếu tiêu đề hiện lỗi</li>
+<li>PASS  UI TC-03 tạo ticket có mã và New</li>
+<li>PASS  UI TC-05 nhân viên A thấy đúng 3 ticket của mình</li>
+<li>PASS  UI TC-06 nhân viên B không thấy ticket của nhân viên A</li>
+<li>PASS  UI TC-07 hàng đợi sắp xếp theo ưu tiên</li>
+<li>PASS  UI TC-08 nhận xử lý → In Progress, rời hàng đợi</li>
+<li>PASS  UI nhân viên B thấy ticket đã In Progress</li>
+<li>PASS  Màn hình điện thoại không bị tràn ngang (trang đăng nhập)</li>
+<li>PASS  Không có lỗi JavaScript</li>
+</ul></details>
+<details><summary>Browser journey 2 · 13 checks passed</summary><ul>
+<li>PASS  UI TC-09 tạo ticket báo đã chuyển Nhóm Phần cứng</li>
+<li>PASS  UI TC-09/10 hàng đợi kỹ thuật viên A chỉ có ticket Nhóm Phần cứng</li>
+<li>PASS  UI TC-11 trưởng nhóm chuyển sang Nhóm Mạng</li>
+<li>PASS  UI ticket Wi-Fi đã rời hàng đợi Nhóm Phần cứng</li>
+<li>PASS  UI TC-14 thiếu ghi chú khi Resolved bị chặn</li>
+<li>PASS  UI TC-12/15 Resolved và báo đã gửi email</li>
+<li>PASS  UI TC-12 người gửi thấy Đã giải quyết</li>
+<li>PASS  UI TC-12 người gửi thấy ghi chú của agent</li>
+<li>PASS  UI người gửi xác nhận đóng ticket</li>
+<li>PASS  UI TC-11 Nhóm Mạng nhận được ticket Wi-Fi</li>
+<li>PASS  UI TC-15 hộp thư có email thông báo</li>
+<li>PASS  Trang chi tiết ticket trên điện thoại không tràn ngang</li>
+<li>PASS  Không có lỗi JavaScript</li>
+</ul></details>
+<details><summary>Browser journey 3 · 15 checks passed</summary><ul>
+<li>PASS  UI TC-17 hàng đợi hiện cột SLA</li>
+<li>PASS  UI TC-19 giải quyết trước hạn → Đạt SLA</li>
+<li>PASS  UI TC-24 ticket quá hạn xếp đầu trang SLA</li>
+<li>PASS  UI TC-20 kiểm tra quá hạn → escalation 1 ticket</li>
+<li>PASS  UI TC-20 nhãn ESC trên ticket quá hạn</li>
+<li>PASS  UI TC-21 chạy lại không escalation trùng</li>
+<li>PASS  UI TC-20 lịch sử ghi nhận escalation</li>
+<li>PASS  UI TC-20 email escalation gửi trưởng nhóm</li>
+<li>PASS  UI nhân viên thấy SLA trong Ticket của tôi</li>
+<li>PASS  UI TC-22 sau khi đóng hiện form đánh giá</li>
+<li>PASS  UI TC-23 gửi đánh giá khi chưa chọn sao bị chặn</li>
+<li>PASS  UI TC-22 đánh giá 5/5 hiển thị</li>
+<li>PASS  UI quản lý mở Theo dõi SLA, thấy đánh giá 5/5 và 1/1 đúng hạn</li>
+<li>PASS  Trang Theo dõi SLA trên điện thoại không tràn ngang</li>
+<li>PASS  Không có lỗi JavaScript</li>
+</ul></details>
+<details><summary>Browser journey 4 · 13 checks passed</summary><ul>
+<li>PASS  Quản lý vào thẳng trang Báo cáo</li>
+<li>PASS  7 thẻ chỉ số, tổng khớp API</li>
+<li>PASS  Tỉ lệ đúng SLA khớp API</li>
+<li>PASS  Biểu đồ 30 ngày có 60 cột</li>
+<li>PASS  Bảng 4 nhóm</li>
+<li>PASS  Đổi sang 7 ngày: 14 cột, tổng khớp API</li>
+<li>PASS  Tải CSV: tên file và số dòng</li>
+<li>PASS  Trưởng nhóm có menu Báo cáo</li>
+<li>PASS  Trưởng nhóm mở được Báo cáo</li>
+<li>PASS  Nhân viên không có menu và không mở được Báo cáo</li>
+<li>PASS  Agent gọi API dashboard bị từ chối 403</li>
+<li>PASS  Báo cáo trên điện thoại không tràn ngang</li>
+<li>PASS  Không có lỗi JavaScript</li>
+</ul></details>
+</main></html>

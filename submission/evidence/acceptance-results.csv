@@ -1,0 +1,33 @@
+﻿Case,Executed test,Result,Duration (ms)
+TC-01,Đăng nhập bằng tài khoản employee hợp lệ → vào trang của employee,Pass,132.154127
+TC-02,"Đăng nhập với mật khẩu sai → báo lỗi, không vào được hệ thống",Pass,67.917587
+TC-03,"Điền đủ thông tin, đính kèm ảnh, bấm Gửi → ticket có mã số, trạng thái New",Pass,50.163753
+TC-04,"Bỏ trống tiêu đề, bấm Gửi → báo thiếu thông tin, không tạo ticket",Pass,48.113179
+TC-05,"Employee A gửi 2 ticket → thấy đúng 2 ticket với mã, tiêu đề, trạng thái, ngày tạo",Pass,46.544693
+TC-06,Employee B mở Ticket của tôi → không thấy ticket của Employee A,Pass,46.790484
+TC-07,Có ticket High và Low → ticket High hiển thị trước ticket Low,Pass,102.876813
+TC-08,"Agent bấm Nhận xử lý → ticket chuyển In Progress, gán cho agent, rời hàng đợi New",Pass,47.824123
+TC-09,Nhân viên tạo ticket Phần cứng → ticket vào hàng đợi Nhóm Phần cứng,Pass,127.602876
+TC-10,Agent Nhóm Mạng không thấy và không nhận được ticket Phần cứng,Pass,83.387793
+TC-11,"Ticket bị phân sai nhóm → trưởng nhóm chuyển sang Nhóm Mạng, ticket rời hàng đợi cũ",Pass,223.771499
+TC-12,Agent đang xử lý đổi sang Resolved kèm ghi chú → người gửi thấy trạng thái và ghi chú mới,Pass,109.646841
+TC-13,Agent không được giao ticket thì không đổi được trạng thái,Pass,113.839184
+TC-14,"Chuyển trạng thái sai quy trình hoặc thiếu ghi chú → bị từ chối, bình luận trống bị từ chối",Pass,91.013796
+TC-15,Agent đổi trạng thái → người gửi nhận email có mã ticket và trạng thái mới,Pass,147.875963
+TC-16,"Máy chủ email lỗi → trạng thái vẫn được cập nhật, email ghi nhận lỗi",Pass,374.611653
+TC-17,"Tạo ticket High → hạn xử lý = lúc tạo + 4 giờ, hiển thị thời gian còn lại",Pass,219.361101
+TC-18,Ticket Critical (2 giờ) chưa giải quyết sau 2 giờ 1 phút → đánh dấu Quá hạn ở hàng đợi,Pass,215.855652
+TC-19,"Giải quyết trước hạn → Đạt SLA, đồng hồ dừng; giải quyết sau hạn → Trễ SLA",Pass,251.651307
+TC-20,"Ticket quá hạn → hệ thống escalation, ghi lịch sử, gửi email cho trưởng nhóm",Pass,248.846989
+TC-21,Chạy escalation lần hai → không gửi trùng; ticket còn hạn hoặc đã giải quyết thì không escalation,Pass,207.769848
+TC-22,Người gửi đánh giá 5 sao kèm nhận xét sau khi đóng → lưu và hiển thị,Pass,220.724649
+TC-23,"Quy tắc đánh giá: chưa đóng, người khác, đánh giá lần hai, số sao sai → bị từ chối",Pass,245.714904
+TC-24,"Trưởng nhóm xem SLA: ticket quá hạn xếp đầu, có số liệu tổng hợp; nhân viên không xem được",Pass,201.55701
+TC-25,"Quản lý xem số ticket theo trạng thái, danh mục, mức ưu tiên; lọc theo kỳ",Pass,57.396373
+TC-26,"Tỉ lệ đúng SLA, thời gian xử lý trung bình và số ticket quá hạn, tính chung và theo nhóm",Pass,40.709415
+TC-27,"Biểu đồ theo ngày: đủ số ngày, ngày tính theo giờ Việt Nam",Pass,42.35745
+TC-28,Điểm đánh giá trung bình và phân bố 1–5 sao,Pass,36.906965
+TC-29,Chỉ quản lý và trưởng nhóm xem được; kỳ không hợp lệ bị từ chối,Pass,137.455086
+TC-30,"Xuất CSV: một dòng mỗi ticket, đúng cột SLA, chống CSV injection",Pass,73.258543
+TC-31,Ticket của tôi trả tối đa 200 ticket gần nhất kèm tổng số; dashboard cập nhật ngay khi dữ liệu đổi,Pass,509.096465
+TC-32,Reassigning a resolved ticket restarts its SLA and removes it from resolved statistics and CSV,Pass,122.321956

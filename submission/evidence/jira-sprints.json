@@ -1,0 +1,65 @@
+{
+  "retrievedOn": "2026-12-14",
+  "board": {
+    "id": 1,
+    "name": "SCRUM board",
+    "type": "simple",
+    "location": {
+      "projectId": 10000,
+      "projectKey": "SCRUM",
+      "projectName": "My Software Team",
+      "projectTypeKey": "software"
+    }
+  },
+  "sprints": [
+    {
+      "id": 2,
+      "name": "SCRUM Sprint 0",
+      "state": "active",
+      "startDate": "2026-11-09T02:22:37.797Z",
+      "endDate": "2026-11-23T02:22:37.797Z",
+      "originBoardId": 1,
+      "metrics": {
+        "totalIssues": 2,
+        "doneIssues": 0,
+        "inProgressIssues": 1,
+        "todoIssues": 1,
+        "assignedToMeCount": 0,
+        "unassignedIssues": 2,
+        "overdueIssues": 2,
+        "atRiskIssueCount": 2,
+        "completionPercentage": 0
+      },
+      "issues": [
+        {
+          "key": "SCRUM-2",
+          "summary": "Task 2",
+          "status": "In Progress"
+        },
+        {
+          "key": "SCRUM-1",
+          "summary": "Task 1",
+          "status": "To Do"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "SCRUM Sprint 1",
+      "state": "future",
+      "originBoardId": 1,
+      "metrics": {
+        "totalIssues": 0,
+        "doneIssues": 0,
+        "inProgressIssues": 0,
+        "todoIssues": 0,
+        "assignedToMeCount": 0,
+        "unassignedIssues": 0,
+        "overdueIssues": 0,
+        "atRiskIssueCount": 0,
+        "completionPercentage": 0
+      },
+      "issues": []
+    }
+  ]
+}

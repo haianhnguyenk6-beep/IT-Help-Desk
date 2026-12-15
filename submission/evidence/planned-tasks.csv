@@ -1,0 +1,70 @@
+﻿Documented increment,Plan row,Grouping in original plan,Story,Related Jira story,Planned task,Planned role,Estimated hours
+1,1,US-01 Log in,US-01,SCRUM-13,Login screen wireframe,PO (UI/UX),1
+1,2,US-01 Log in,US-01,SCRUM-13,Login page and navigation by role,PO (UI/UX),3
+1,3,US-01 Log in,US-01,SCRUM-13,Login API and permissions for four roles,Back-end dev,4
+1,4,US-01 Log in,US-01,SCRUM-13,Test valid and invalid login,SM (tester),2
+1,5,US-02 Create a ticket,US-02,SCRUM-14,Create-ticket form wireframe,PO (UI/UX),2
+1,6,US-02 Create a ticket,US-02,SCRUM-14,"Ticket data model, create API, file upload",Back-end dev,5
+1,7,US-02 Create a ticket,US-02,SCRUM-14,Create-ticket form with input checks,Front-end dev,5
+1,8,US-02 Create a ticket,US-02,SCRUM-14,Test valid ticket and missing title,SM (tester),2
+1,9,US-03 View my ticket status,US-03,SCRUM-15,API: list tickets by requester,Back-end dev,1
+1,10,US-03 View my ticket status,US-03,SCRUM-15,My tickets page,Front-end dev,3
+1,11,US-03 View my ticket status,US-03,SCRUM-15,Test listing and visibility,SM (tester),1
+1,12,US-04 Queue of new tickets,US-04,SCRUM-16,Agent queue wireframe,PO (UI/UX),1
+1,13,US-04 Queue of new tickets,US-04,SCRUM-16,Queue and Take APIs,Back-end dev,2
+1,14,US-04 Queue of new tickets,US-04,SCRUM-16,Agent queue page,Front-end dev,3
+1,15,US-04 Queue of new tickets,US-04,SCRUM-16,Test sorting and Take,SM (tester),2
+1,16,Shared,,,"Test data, burndown, weekly report, demo preparation","SM, PO",4
+2,1,US-05 Automatic assignment,US-05,SCRUM-17,"Teams, category rules, upgrade of the Sprint 1 database",Back-end dev,3
+2,2,US-05 Automatic assignment,US-05,SCRUM-17,Team queue and reassignment APIs,Back-end dev,2
+2,3,US-05 Automatic assignment,US-05,SCRUM-17,"Team queue page, team filter, reassign form",Front-end dev,3
+2,4,US-05 Automatic assignment,US-05,SCRUM-17,Tests TC-09 to TC-11,SM (tester),2
+2,5,US-06 Update status and comment,US-06,SCRUM-18,Ticket detail wireframe,PO (UI/UX),2
+2,6,US-06 Update status and comment,US-06,SCRUM-18,"Status API, transition rules, history",Back-end dev,2
+2,7,US-06 Update status and comment,US-06,SCRUM-18,Comment API,Front-end dev,1
+2,8,US-06 Update status and comment,US-06,SCRUM-18,"Ticket detail page: info, history, comments, update",Front-end dev,4
+2,9,US-06 Update status and comment,US-06,SCRUM-18,Tests TC-12 to TC-14,SM (tester),2
+2,10,US-07 Email notification,US-07,SCRUM-19,Email service spike (first day),Back-end dev,2
+2,11,US-07 Email notification,US-07,SCRUM-19,Mail module; a failure never blocks the status change,Back-end dev,2
+2,12,US-07 Email notification,US-07,SCRUM-19,Notification email template,PO (UI/UX),1
+2,13,US-07 Email notification,US-07,SCRUM-19,Outbox API and page,Front-end dev,3
+2,14,US-07 Email notification,US-07,SCRUM-19,"Tests TC-15, TC-16",SM (tester),2
+2,15,Shared,,,"Re-plan, import the risk register into Jira",SM (tester),2
+2,16,Shared,,,Regression TC-01 to TC-08,SM (tester),1
+2,17,Shared,,,"Backlog, README, demo preparation",PO,4
+2,18,Shared,,,Weekly report,SM (tester),2
+3,1,US-08 SLA timer,US-08,SCRUM-20,"Acceptance criteria US-08 to US-10, SLA rules agreed",PO,2
+3,2,US-08 SLA timer,US-08,SCRUM-20,"SLA badge design, SLA page wireframe",PO (UI/UX),2
+3,3,US-08 SLA timer,US-08,SCRUM-20,Due and resolution time columns; upgrade of the Sprint 2 database,Back-end dev,2
+3,4,US-08 SLA timer,US-08,SCRUM-20,SLA state and remaining time in the ticket API,Back-end dev,2
+3,5,US-08 SLA timer,US-08,SCRUM-20,"SLA column in queue, My tickets and detail page",Front-end dev,3
+3,6,US-08 SLA timer,US-08,SCRUM-20,Tests TC-17 to TC-19 with a simulated clock,SM (tester),2
+3,7,US-09 Escalate overdue tickets,US-09,SCRUM-21,"Overdue check every minute, escalate once, history",Back-end dev,3
+3,8,US-09 Escalate overdue tickets,US-09,SCRUM-21,Escalation email to team leads,Back-end dev,1
+3,9,US-09 Escalate overdue tickets,US-09,SCRUM-21,Escalation email template,PO (UI/UX),1
+3,10,US-09 Escalate overdue tickets,US-09,SCRUM-21,SLA page API and summary figures,Back-end dev,2
+3,11,US-09 Escalate overdue tickets,US-09,SCRUM-21,"SLA page: cards, table, run-now button",Front-end dev,4
+3,12,US-09 Escalate overdue tickets,US-09,SCRUM-21,"Auto-refresh every minute, phone check",Front-end dev,1
+3,13,US-09 Escalate overdue tickets,US-09,SCRUM-21,"Tests TC-20, TC-21, TC-24",SM (tester),2
+3,14,US-10 Rate the resolution,US-10,SCRUM-22,Rating API and rules,Back-end dev,1
+3,15,US-10 Rate the resolution,US-10,SCRUM-22,Star rating form on the detail page,Front-end dev,2
+3,16,US-10 Rate the resolution,US-10,SCRUM-22,"Tests TC-22, TC-23",SM (tester),1
+3,17,Shared,,,"Re-plan, update the risk register",SM (tester),1
+3,18,Shared,,,Jira risk management dashboard,SM (tester),2
+3,19,Shared,,,"Regression TC-01 to TC-16, screenshot review",SM (tester),1
+3,20,Shared,,,"Backlog, README, demo",PO,3
+3,21,Shared,,,Weekly report,SM (tester),2
+4,1,US-11 Management dashboard,US-11,SCRUM-23,Acceptance criteria and dashboard mock- up,PO (UI/UX),2
+4,2,US-11 Management dashboard,US-11,SCRUM-23,Dashboard API and metrics module,Back-end dev,4
+4,3,US-11 Management dashboard,US-11,SCRUM-23,CSV export with formula-injection protection,Back-end dev,1
+4,4,US-11 Management dashboard,US-11,SCRUM-23,"Dashboard page: cards, charts, team table, period filter",Front-end dev,6
+4,5,US-11 Management dashboard,US-11,SCRUM-23,Tests TC-25 to TC-30,SM (tester),3
+4,6,Hardening and release,,,Load test (risk R-6) and performance fixes,Back-end dev,4
+4,7,Hardening and release,,,Fixes from the screenshot review,Front-end dev,2
+4,8,Hardening and release,,,Full regression: tests and browser checks,SM (tester),2
+4,9,Hardening and release,,,Demo dataset and review rehearsal,PO,2
+4,10,Hardening and release,,,"Final risk review, Jira dashboard update",SM (tester),1
+4,11,Hardening and release,,,Final report,SM (tester),4
+4,12,Hardening and release,,,Presentation slides,PO,4
+4,13,Hardening and release,,,Figures and screenshots for the report,Front-end dev,2
+4,14,Hardening and release,,,README and release 1.0.0 package,Back-end dev,2

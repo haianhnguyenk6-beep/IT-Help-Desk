@@ -1,0 +1,158 @@
+Historical team report extract. See final report for corrections.
+
+2.5.4. Sprint 4
+2.5.4.1. Goal and plan
+  Sprint             Sprint Goal                     Start              End            Points     Progress
+            The IT manager sees a
+ Sprint 4   dashboard; the MVP meets the       29/11/2026        04/12/2026              8         100%
+            Definition of Done
+    User story                      Goal for the user                   Owners          Points    Effort (h)
+US-11 Management The manager monitors volume, SLA
+                                                                  PO, BE, FE, SM             8       16
+dashboard        compliance and satisfaction
+                              Table 2.31. Sprint Planning for Sprint 4
+
+ Product Backlog
+                                       Sprint task                          Owner        Hours      Status
+      item
+                     Acceptance criteria and dashboard mock-
+                                                                       PO (UI/UX)            2       Done
+                     up
+                     Dashboard API and metrics module                  Back-end dev          4       Done
+US-11
+                     CSV export with formula-injection
+Management                                                             Back-end dev          1       Done
+                     protection
+dashboard
+                     Dashboard page: cards, charts, team table,
+                                                                       Front-end dev         6       Done
+                     period filter
+                     Tests TC-25 to TC-30                              SM (tester)           3       Done
+                     Load test (risk R-6) and performance fixes        Back-end dev          4       Done
+                     Fixes from the screenshot review                  Front-end dev         2       Done
+                     Full regression: tests and browser checks         SM (tester)           2       Done
+                     Demo dataset and review rehearsal                 PO                    2       Done
+Hardening and
+                     Final risk review, Jira dashboard update          SM (tester)           1       Done
+release
+                     Final report                                      SM (tester)           4       Done
+                     Presentation slides                               PO                    4       Done
+                     Figures and screenshots for the report            Front-end dev         2       Done
+                     README and release 1.0.0 package                  Back-end dev          2       Done
+Total                                                                                        39
+                  Table 2.32. Product Backlog for Sprint 4 (updated 04/12/2026)
+2.5.4.2. User scenarios
+– US-11: As an IT manager, I want a dashboard of ticket volume and SLA
+compliance so that I can monitor support performance.
+Feature: Management dashboard
+                                             43
+
+Scenario: Dashboard opens
+   Given the IT manager is logged in
+   When the manager opens the dashboard
+   Then it shows tickets in the period, open, overdue, resolved, SLA compliance,
+average resolution time and average rating
+Scenario: Change the period
+Given the dashboard is open
+   When the manager chooses 7, 30 or 90 days or all time
+           Field                                        Value
+Period                      7 days
+   Then every figure and chart is recalculated for that period
+Scenario: Export
+Given the dashboard is open
+   When the manager presses "Download CSV"
+   Then a CSV file with one row per ticket of the period is downloaded
+Scenario: Access denied
+   Given an employee or agent is logged in
+   When they call the dashboard
+   Then the request is refused (403)
+2.5.4.3. Feature development by user story
+– US-11: Management dashboard
++ Task: Give team leads and the IT manager figures on volume, SLA compliance,
+resolution time and satisfaction.
++ Description:
+   – Read-only metrics module reports.js: counts by status, category, priority and team;
+     SLA compliance = resolved on time / resolved; average and median resolution time;
+     ratings
+  – Daily chart of created and resolved tickets, with days counted in Vietnam time
+  – CSV export: one row per ticket; cells starting with =, +, -, @ get a leading
+   apostrophe [13]
+  – Result cached for up to 60 seconds and recalculated as soon as any ticket changes
+  – Tests TC-25 to TC-31
+                                            44
+
++ User interface design:
+
+
+
+
+      Figure 2.30. Management dashboard over a 30-day simulated dataset of 89 tickets
+                            45
+
+
+
+
+Figure 2.31. The same dashboard filtered to the last 7 days
+
+
+
+
+   Figure 2.32. The dashboard at phone width (390 px)
+                                                 46
+
++ Logic design:
+
+
+
+
+                     Figure 2.33. Dashboard data flow and cache for US-11
++ Test cases:
+              Test case                                 Expected result                 Status
+TC-25 Dashboard for 30 days and for   Counts by status, category and priority match;
+                                                                                         Pass
+all time                              older ticket excluded
+TC-26 One ticket resolved in time,    Compliance 50%, average resolution 2.5 h, one
+                                                                                         Pass
+one late, one overdue                 overdue; same per team
+TC-27 Ticket created at 00:30         Daily chart has 30 days and counts it on the
+                                                                                         Pass
+Vietnam time                          Vietnam date
+TC-28 Ratings of 5 and 3 stars        Average 4.0; distribution 0, 0, 1, 0, 1            Pass
+TC-29 Without login, as employee, as
+                                     401, 403, 403, 400; default period 30 days          Pass
+agent; invalid period
+TC-30 CSV with a formula and a        One row per ticket, correct SLA column, formula    Pass
+                                                    47
+
+                Test case                                  Expected result                       Status
+comma in titles                          neutralised
+TC-31 Employee with more than 200
+                                         Latest 200 tickets plus total; dashboard shows the
+tickets; new ticket after viewing the                                                             Pass
+                                         new ticket at once
+dashboard
+                       Table 2.33. Test cases of US-11 (updated 04/12/2026)
+   The dashboard figures in the screenshots come from 30 days of simulated activity
+generated by a script that drives the real API with a simulated clock (89 tickets; 81.6%
+resolved within SLA, 71 of 87; average resolution 23.3 hours; average rating 4.1 of 5
+from 45 ratings). They demonstrate the calculations and are not measurements of real
+users.
+2.5.4.4. Version evaluation
+   User story                        Result at review                          Verified by        Status
+                    Dashboard with period filter, team table, charts and
+US-11                                                                    TC-25 to TC-31            Done
+                    CSV export
+                            Table 2.34. Sprint Review 4 (updated 04/12/2026)
+   Category                                                Content
+                    1 of 1 story done (8 of 8 points); 31 of 31 tests and 52 of 52 browser checks passed
+                    in the final regression
+Went well           The load test found three performance problems before any user did; all three were
+                    fixed
+                    Six of eight risks reduced; seven of eight no longer Active
+                    Performance problems only appeared with 10,000 tickets, not with demo data
+To adjust           Four interface defects (BUG-06 to BUG-09) found in the screenshot review
+                    Security review found gaps that matter before real use (Chapter 3)
+                    Keep load testing with realistic volumes in the release checklist
+Actions             Fix the security gaps and add paging before the pilot
+                    Run a pilot with one department to measure adoption (risk R-5)
+                                   Table 2.35. Evaluation of Sprint 4

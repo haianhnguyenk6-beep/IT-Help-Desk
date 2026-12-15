@@ -1,0 +1,71 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> it-helpdesk-ticket-system@1.0.0 test
+> node --test --test-concurrency=1 test/*.test.js
+
+▶ US-01 Đăng nhập
+  ✔ TC-01 Đăng nhập bằng tài khoản employee hợp lệ → vào trang của employee (132.154127ms)
+  ✔ TC-02 Đăng nhập với mật khẩu sai → báo lỗi, không vào được hệ thống (67.917587ms)
+✔ US-01 Đăng nhập (200.84201ms)
+▶ US-02 Tạo ticket
+  ✔ TC-03 Điền đủ thông tin, đính kèm ảnh, bấm Gửi → ticket có mã số, trạng thái New (50.163753ms)
+  ✔ TC-04 Bỏ trống tiêu đề, bấm Gửi → báo thiếu thông tin, không tạo ticket (48.113179ms)
+✔ US-02 Tạo ticket (98.992537ms)
+▶ US-03 Xem trạng thái ticket
+  ✔ TC-05 Employee A gửi 2 ticket → thấy đúng 2 ticket với mã, tiêu đề, trạng thái, ngày tạo (46.544693ms)
+  ✔ TC-06 Employee B mở Ticket của tôi → không thấy ticket của Employee A (46.790484ms)
+✔ US-03 Xem trạng thái ticket (93.744148ms)
+▶ US-04 Hàng đợi ticket
+  ✔ TC-07 Có ticket High và Low → ticket High hiển thị trước ticket Low (102.876813ms)
+  ✔ TC-08 Agent bấm Nhận xử lý → ticket chuyển In Progress, gán cho agent, rời hàng đợi New (47.824123ms)
+✔ US-04 Hàng đợi ticket (150.990267ms)
+▶ US-05 Phân công tự động theo danh mục
+  ✔ TC-09 Nhân viên tạo ticket Phần cứng → ticket vào hàng đợi Nhóm Phần cứng (127.602876ms)
+  ✔ TC-10 Agent Nhóm Mạng không thấy và không nhận được ticket Phần cứng (83.387793ms)
+  ✔ TC-11 Ticket bị phân sai nhóm → trưởng nhóm chuyển sang Nhóm Mạng, ticket rời hàng đợi cũ (223.771499ms)
+✔ US-05 Phân công tự động theo danh mục (435.749064ms)
+▶ US-06 Cập nhật trạng thái và bình luận
+  ✔ TC-12 Agent đang xử lý đổi sang Resolved kèm ghi chú → người gửi thấy trạng thái và ghi chú mới (109.646841ms)
+  ✔ TC-13 Agent không được giao ticket thì không đổi được trạng thái (113.839184ms)
+  ✔ TC-14 Chuyển trạng thái sai quy trình hoặc thiếu ghi chú → bị từ chối, bình luận trống bị từ chối (91.013796ms)
+✔ US-06 Cập nhật trạng thái và bình luận (314.993971ms)
+▶ US-07 Email thông báo khi đổi trạng thái
+  ✔ TC-15 Agent đổi trạng thái → người gửi nhận email có mã ticket và trạng thái mới (147.875963ms)
+  ✔ TC-16 Máy chủ email lỗi → trạng thái vẫn được cập nhật, email ghi nhận lỗi (374.611653ms)
+✔ US-07 Email thông báo khi đổi trạng thái (523.884698ms)
+▶ US-08 Đồng hồ SLA theo mức ưu tiên
+  ✔ TC-17 Tạo ticket High → hạn xử lý = lúc tạo + 4 giờ, hiển thị thời gian còn lại (219.361101ms)
+  ✔ TC-18 Ticket Critical (2 giờ) chưa giải quyết sau 2 giờ 1 phút → đánh dấu Quá hạn ở hàng đợi (215.855652ms)
+  ✔ TC-19 Giải quyết trước hạn → Đạt SLA, đồng hồ dừng; giải quyết sau hạn → Trễ SLA (251.651307ms)
+✔ US-08 Đồng hồ SLA theo mức ưu tiên (692.176835ms)
+▶ US-09 Escalation ticket quá hạn
+  ✔ TC-20 Ticket quá hạn → hệ thống escalation, ghi lịch sử, gửi email cho trưởng nhóm (248.846989ms)
+  ✔ TC-21 Chạy escalation lần hai → không gửi trùng; ticket còn hạn hoặc đã giải quyết thì không escalation (207.769848ms)
+✔ US-09 Escalation ticket quá hạn (456.944064ms)
+▶ US-10 Đánh giá kết quả xử lý
+  ✔ TC-22 Người gửi đánh giá 5 sao kèm nhận xét sau khi đóng → lưu và hiển thị (220.724649ms)
+  ✔ TC-23 Quy tắc đánh giá: chưa đóng, người khác, đánh giá lần hai, số sao sai → bị từ chối (245.714904ms)
+✔ US-10 Đánh giá kết quả xử lý (471.260643ms)
+▶ US-08, US-09 Trang theo dõi SLA
+  ✔ TC-24 Trưởng nhóm xem SLA: ticket quá hạn xếp đầu, có số liệu tổng hợp; nhân viên không xem được (201.55701ms)
+✔ US-08, US-09 Trang theo dõi SLA (203.863514ms)
+▶ US-11 Dashboard quản lý
+  ✔ TC-25 Quản lý xem số ticket theo trạng thái, danh mục, mức ưu tiên; lọc theo kỳ (57.396373ms)
+  ✔ TC-26 Tỉ lệ đúng SLA, thời gian xử lý trung bình và số ticket quá hạn, tính chung và theo nhóm (40.709415ms)
+  ✔ TC-27 Biểu đồ theo ngày: đủ số ngày, ngày tính theo giờ Việt Nam (42.35745ms)
+  ✔ TC-28 Điểm đánh giá trung bình và phân bố 1–5 sao (36.906965ms)
+  ✔ TC-29 Chỉ quản lý và trưởng nhóm xem được; kỳ không hợp lệ bị từ chối (137.455086ms)
+  ✔ TC-30 Xuất CSV: một dòng mỗi ticket, đúng cột SLA, chống CSV injection (73.258543ms)
+✔ US-11 Dashboard quản lý (593.459349ms)
+▶ R-6 Hiệu năng khi dữ liệu lớn (thử tải Sprint 4)
+  ✔ TC-31 Ticket của tôi trả tối đa 200 ticket gần nhất kèm tổng số; dashboard cập nhật ngay khi dữ liệu đổi (509.096465ms)
+✔ R-6 Hiệu năng khi dữ liệu lớn (thử tải Sprint 4) (509.419675ms)
+✔ TC-32 Reassigning a resolved ticket restarts its SLA and removes it from resolved statistics and CSV (122.321956ms)
+ℹ tests 32
+ℹ suites 13
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7857.97499

@@ -1,0 +1,266 @@
+Historical team report extract, with demonstration login values omitted. See final report for corrections.
+
+2.5.1. Sprint 1
+2.5.1.1. Goal and plan
+  Sprint               Sprint Goal                  Start             End           Points      Progress
+              Employees log in, create tickets
+ Sprint 1                                      17/11/2026        17/11/2026           14            100%
+              and see their status; agents see
+                                                     15
+
+  Sprint            Sprint Goal                      Start          End            Points    Progress
+           a queue and take tickets
+    User story                  Goal for the user                   Owners          Points   Effort (h)
+                     Staff log in; each role opens its own
+US-01 Log in                                                     PO, BE, SM            3        10
+                     home page
+US-02 Create a       Employees submit a problem with
+                                                                 PO, BE, FE, SM        5        14
+ticket               category, priority and a file
+US-03 View my
+                     Employees follow their own tickets          BE, FE, SM            3         5
+ticket status
+US-04 Queue of
+                     Agents pick urgent work first               PO, BE, FE, SM        3         8
+new tickets
+                              Table 2.9. Sprint Planning for Sprint 1
+
+ Product Backlog
+                                      Sprint task                     Owner          Hours     Status
+      item
+                    Login screen wireframe                         PO (UI/UX)           1       Done
+                    Login page and navigation by role              PO (UI/UX)           3       Done
+US-01 Log in
+                    Login API and permissions for four roles       Back-end dev         4       Done
+                    Test valid and invalid login                   SM (tester)          2       Done
+                    Create-ticket form wireframe                   PO (UI/UX)           2       Done
+US-02 Create a      Ticket data model, create API, file upload     Back-end dev         5       Done
+ticket              Create-ticket form with input checks           Front-end dev        5       Done
+                    Test valid ticket and missing title            SM (tester)          2       Done
+                    API: list tickets by requester                 Back-end dev         1       Done
+US-03 View my
+                    My tickets page                                Front-end dev        3       Done
+ticket status
+                    Test listing and visibility                    SM (tester)          1       Done
+                    Agent queue wireframe                          PO (UI/UX)           1       Done
+US-04 Queue of      Queue and Take APIs                            Back-end dev         2       Done
+new tickets         Agent queue page                               Front-end dev        3       Done
+                    Test sorting and Take                          SM (tester)          2       Done
+                    Test data, burndown, weekly report, demo
+Shared                                                             SM, PO               4       Done
+                    preparation
+Total                                                                                  41
+                 Table 2.10. Product Backlog for Sprint 1 (updated 17/11/2026)
+2.5.1.2. User scenarios
+– US-01: As an employee, I want to log in with my company account so that only
+staff can submit IT requests.
+Feature: Log in to the system
+Scenario: Successful login
+   Given the user has a valid account and is on the login page
+   When the user enters a correct email and password and presses "Log in"
+                                               16
+
+             Field                                              Value
+Email     [demo login value omitted]
+Password     [demo login value omitted]
+   Then the system opens the home page of the user's role
+Scenario: Login fails because of a wrong password
+   Given the user is on the login page
+   When the user enters a wrong password and presses "Log in"
+   Then the system shows "Email or password is incorrect" and does not grant access
+– US-02: As an employee, I want to create a ticket with a title, category, priority and
+attachment so that IT understands my problem.
+Feature: Create a ticket
+Scenario: Ticket created
+   Given the employee is logged in and on the create-ticket page
+   When the employee fills in the form and presses "Submit"
+             Field                                              Value
+Title                       Printer on floor 3 does not print
+Category                    Hardware
+Priority                    High
+Attachment                  error.png (image, under 5 MB)
+   Then the system creates a ticket with a code (HD-xxxx) and status New and shows it
+in My tickets
+Scenario: Title missing
+   Given the employee is on the create-ticket page
+   When the title is left empty and the employee presses "Submit"
+   Then the system reports the missing title and no ticket is created
+– US-03: As an employee, I want to see the status of my tickets so that I know when
+my issue will be solved.
+Feature: View my tickets
+Scenario: Own tickets listed
+   Given employee A has submitted tickets
+   When employee A opens My tickets
+   Then the code, title, status and created date of each of A's tickets are shown
+Scenario: Other people's tickets hidden
+   Given employee B has also submitted tickets
+   When employee A opens My tickets
+   Then none of employee B's tickets are shown
+                                               17
+
+– US-04: As a helpdesk agent, I want to see a queue of new tickets so that I can pick
+up work quickly.
+Feature: Agent queue
+Scenario: Queue sorted by urgency Given tickets with status New exist When the agent
+opens the queue
+   Then tickets are sorted by priority (Critical first) and then by created time
+Scenario: Take a ticket
+   Given the agent sees a ticket in the queue
+   When the agent presses "Take"
+   Then the ticket moves to In Progress, is assigned to the agent and leaves the queue
+2.5.1.3. Feature development by user story
+– US-01: Log in with company account
++ Task: Let staff log in and see only the functions of their role.
++ Description:
+   – Design the login form (wireframe WF-01)
+   – Login API: check email and password, create a session token
+   – Middleware authenticate and requireRole on every route
+   – Test valid and invalid login
++ User interface design:
+
+
+
+
+                          Figure 2.4. Wireframe WF-01 of the login page
+                                             18
+
+
+
+
+                   Figure 2.5. Login with a wrong password shows an error
++ Logic design: passwords are hashed with scrypt and a random 16-byte salt and
+compared in constant time; a successful login stores a random 32-byte token in the
+sessions table. Every later request carries the token; missing or unknown tokens get 401,
+a wrong role gets 403.
+
+
+
+
+                             Figure 2.6. Login sequence for US-01
++ Test cases:
+             Test case                             Expected result              Status
+TC-01 Employee logs in with valid   The employee home page opens                 Pass
+                                              19
+
+              Test case                              Expected result         Status
+credentials
+TC-02 Login with a wrong password   Error message, no access                  Pass
+                     Table 2.11. Test cases of US-01 (updated 17/11/2026)
+– US-02: Create a ticket
++ Task: Let employees submit an IT problem as a ticket.
++ Description:
+   – Design the create-ticket form (wireframe WF-02)
+  – Ticket data model and create API with file upload (Multer, at most 5 MB, image,
+    PDF or text)
+  – Check input in the browser and again on the server
+  – Generate the ticket code HD-xxxx and record a history entry
+  – Test a valid ticket and a ticket without title
++ User interface design:
+
+
+
+
+                     Figure 2.7. Wireframe WF-02 of the create-ticket form
+                                               20
+
+
+
+
+                   Figure 2.8. Create-ticket form filled in with an attachment
++ Logic design:
+
+
+
+
+ Figure 2.9. Create-ticket logic for US-02 (routing and due time were added in Sprints 2 and 3)
+                                                  21
+
++ Test cases:
+              Test case                                  Expected result                  Status
+TC-03 Complete form with an image
+                                        Ticket created with code HD-xxxx and status New    Pass
+attached
+TC-04 Title left empty                  Error shown, no ticket created                     Pass
+                         Table 2.12. Test cases of US-02 (updated 17/11/2026)
+– US-03: View my ticket status
++ Task: Let employees follow the tickets they submitted.
++ Description:
+   – API that lists tickets of the logged-in requester
+   – My tickets page with code, title, status and date
+   – Test listing and visibility
++ User interface design:
+
+
+
+
+                             Figure 2.10. Wireframe WF-03 of My tickets
+                                               22
+
+
+
+
+                    Figure 2.11. My tickets after three tickets were created
++ Logic design: the list query filters by the user id taken from the session, never from the
+request, so one employee cannot read another's tickets.
++ Test cases:
+             Test case                                Expected result               Status
+TC-05 Employee A has sent two
+                                    Both listed with code, title, status and date    Pass
+tickets
+TC-06 Employee B opens My tickets   Employee A's tickets not visible                 Pass
+                    Table 2.13. Test cases of US-03 (updated 17/11/2026)
+– US-04: Queue of new tickets
++ Task: Let agents see new tickets in order of urgency and take one.
++ Description:
+   – Design the queue (wireframe WF-04)
+   – Queue API sorted by priority then age; Take API
+   – Queue page with a Take button
+   – Test sorting and Take
+                                              23
+
++ User interface design:
+
+
+
+
+                        Figure 2.12. Wireframe WF-04 of the agent queue
+
+
+
+
+                 Figure 2.13. An agent takes a Critical ticket from the queue
++ Logic design: priorities are ranked Critical 1 to Low 4 and ties are broken by created
+time. Take only succeeds while the ticket is New; a second agent gets 409, so a ticket is
+never taken twice.
++ Test cases:
+            Test case                                Expected result            Status
+TC-07 Queue holds High and Low
+                                     High listed before Low                      Pass
+tickets
+                                                     24
+
+                Test case                                    Expected result                          Status
+                                          In Progress, assigned to the agent, removed from
+TC-08 Agent takes a ticket                                                                             Pass
+                                          the queue
+                       Table 2.14. Test cases of US-04 (updated 17/11/2026)
+2.5.1.4. Version evaluation
+   User story                          Result at review                           Verified by          Status
+US-01               Login for four roles; wrong password refused            TC-01, TC-02               Done
+US-02               Ticket with code and status New; attachment saved TC-03, TC-04                     Done
+US-03               Own tickets only                                        TC-05, TC-06               Done
+US-04               Queue by priority; Take assigns the agent               TC-07, TC-08               Done
+                            Table 2.15. Sprint Review 1 (updated 17/11/2026)
+
+   Category                                                  Content
+                    4 of 4 stories done (14 of 14 points); 8 of 8 automated tests passed
+Went well           The first end-to-end flow works: log in, create a ticket, see its status, agent takes it
+                    Wireframes were drawn before coding and the pages follow them
+                    The back-end developer was planned at 12 of 12 hours, leaving no slack
+To adjust           Two layout defects (BUG-01, BUG-02) were visible only in screenshots
+                    Email     [demo login value omitted]
+                    Move the comment and outbox APIs to the front-end developer in Sprint 2
+Actions             Run a two-hour email spike on the first day of Sprint 2
+                    Review screenshots at the end of every sprint
+                                   Table 2.16. Evaluation of Sprint 1
+
