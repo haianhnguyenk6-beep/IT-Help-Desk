@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IT Helpdesk</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>IT Helpdesk</strong><span id="who"></span><button id="logout" hidden>Đăng xuất</button>
+    </header>
+    <main>
+      <div id="message" role="status"></div>
+      <section id="login">
+        <h1>Đăng nhập</h1>
+        <form id="signin">
+          <label>Tài khoản demo<select id="profile" required></select></label
+          ><label
+            >Mật khẩu<input
+              id="password"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button>Đăng nhập</button>
+        </form>
+      </section>
+      <section id="create" hidden>
+        <h1>Gửi phiếu hỗ trợ</h1>
+        <form id="new">
+          <label>Tiêu đề<input id="title" required maxlength="200" /></label>
+          <div class="pair">
+            <label>Danh mục<select id="category"></select></label
+            ><label>Ưu tiên<select id="priority"></select></label>
+          </div>
+          <label>Mô tả<textarea id="description" maxlength="2000"></textarea></label
+          ><button>Gửi phiếu</button>
+        </form>
+      </section>
+      <section id="stats" hidden>
+        <h1>Thống kê xử lý</h1>
+        <div id="cards"></div>
+      </section>
+      <section id="work" hidden>
+        <div class="heading">
+          <h2 id="list-title">Danh sách phiếu</h2>
+          <button id="reload">Làm mới</button>
+        </div>
+        <div id="tickets"></div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+Core edition 1.1 | 16 December 2026
+
+> it-helpdesk-ticket-system@1.1.0 test
+> node --test test/core.test.js
+
+✔ C01 · An empty dashboard has no average (956.323276ms)
+✔ C02 · An invalid submission leaves the queue empty (76.824012ms)
+✔ C03 · A categorized ticket gets an HD code and its team (29.70936ms)
+✔ C04 · Requester ownership and team queues are respected (54.501509ms)
+✔ C05 · Claiming records one technician; a second claim is refused (40.210574ms)
+✔ C06 · Resolution requires a note, the assigned technician and a valid step (60.970215ms)
+✔ C07 · The requester closes the ticket and the resolution timestamp is preserved (68.804521ms)
+✔ C08 · One completed ticket gives three hours and one resolution (37.025496ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2897.411294
+
+> it-helpdesk-ticket-system@1.1.0 test:ui
+> node tools/core-ui-check.js
+
+PASS U01 submission and routing
+PASS U02 technician assignment
+PASS U03 resolution and requester confirmation
+PASS U04 resolution statistics
+PASS U05 mobile layout and browser console
+
+Individual runs with --test-name-pattern
+C01 PASS
+C02 PASS
+C03 PASS
+C04 PASS
+C05 PASS
+C06 PASS
+C07 PASS
+C08 PASS
+Local start and restart using the same SQLite file: PASS

@@ -147,7 +147,8 @@ function openDb(file) {
              SELECT MAX(e.created_at) FROM ticket_events e
              WHERE e.ticket_id = tickets.id AND e.type = 'status' AND e.to_value = 'Resolved')
            WHERE resolved_at IS NULL AND status IN ('Resolved', 'Closed')`);
-  db.exec(`CREATE INDEX IF NOT EXISTS tickets_by_requester_date
+  db.exec(`CREATE INDEX IF NOT EXISTS notes_by_ticket ON comments(ticket_id, id DESC);
+           CREATE INDEX IF NOT EXISTS tickets_by_requester_date
              ON tickets(requester_id, created_at DESC, id DESC);
            CREATE INDEX IF NOT EXISTS tickets_by_status_team ON tickets(status, team_id)`);
   return db;

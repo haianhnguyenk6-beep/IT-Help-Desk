@@ -1,0 +1,162 @@
+:root {
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  color: #193745;
+  background: #f5f8f7;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #103c39;
+  color: white;
+  padding: 14px max(5vw, 20px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+header strong {
+  font-size: 21px;
+  margin-right: auto;
+}
+main {
+  width: min(860px, 94%);
+  margin: 24px auto;
+}
+section {
+  padding: 22px;
+  background: white;
+  border: 1px solid #d5e1de;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: 25px;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 17px;
+}
+form {
+  max-width: 600px;
+  display: grid;
+  gap: 11px;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #a4b5ae;
+  border-radius: 5px;
+}
+textarea {
+  min-height: 54px;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  background: #096b5e;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  padding: 9px 13px;
+  cursor: pointer;
+  width: fit-content;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e7a92d;
+}
+button:disabled {
+  opacity: 0.5;
+}
+#logout,
+#reload {
+  background: #edf4f1;
+  color: #16473f;
+}
+.pair,
+.heading,
+#cards {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pair label {
+  flex: 1;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+article {
+  border-top: 1px solid #d5e1de;
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+article p {
+  margin: 5px 0;
+}
+article textarea {
+  margin: 8px 0;
+  display: block;
+}
+#message:not(:empty) {
+  padding: 10px;
+  background: #fff4d6;
+  border-radius: 5px;
+}
+#cards div {
+  flex: 1;
+  min-width: 110px;
+  background: #eaf4f0;
+  padding: 14px;
+  border-radius: 5px;
+}
+#cards strong {
+  display: block;
+  font-size: 24px;
+}
+#cards span {
+  font-size: 13px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 500px) {
+  main {
+    width: 95%;
+    margin: 12px auto;
+  }
+  section {
+    padding: 15px;
+  }
+  header {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}

@@ -9,8 +9,8 @@ The four evaluation tables below are part of the group's original report. The pa
 | Increment 3 | PDF pages 47–48, table 2.30 | How should the service handle overdue work after a restart? |
 | Increment 4 | PDF page 53, table 2.35 | Which performance checks should the team repeat before a pilot? |
 
-[Original team report](https://github.com/haianhnguyenk6-beep/IT-Help-Desk/blob/main/IT_Helpdesk_Report_PageNumbers_Fixed%20%281%29.pdf) · [Chapter 7 of the revised report](Project_8_Report.pdf#page=54)
+[Original team report](https://github.com/haianhnguyenk6-beep/IT-Help-Desk/blob/main/IT_Helpdesk_Report_PageNumbers_Fixed%20%281%29.pdf) · [Chapter 7 of the revised report](Project_8_Report.pdf#page=44)
 
 ## Current verification
 
-The December 15 package includes the current API, browser and load-test results. The time allocated in the original plan is a planning figure. Actual hours worked, attendance and sign-off require the team's own records.
+The core edition records eight API checks and five browser checks. The earlier team report documents the original load investigations. The time allocated in the original plan is a planning figure. Actual hours worked, attendance and sign-off require the team's own records.
