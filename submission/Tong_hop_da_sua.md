@@ -28,11 +28,14 @@ Bản nộp dùng một ví dụ phòng máy mất Wi-Fi. Nhân viên gửi phi�
 
 ## Minh chứng Jira ngày 16/12/2026
 
-Trang 32 và 33 ghi lại Backlog và Burndown trước khi đóng Sprint 0. Ảnh Velocity ở mục 8.3 được chụp sau khi đóng. Xem phụ lục D để đối chiếu thời điểm và hai việc chuyển tiếp. Jira ghi nhận 0 điểm hoàn thành. Hồ sơ cũ mô tả bốn đợt phát triển có tổng 47 điểm. Hai con số có phạm vi khác nhau.
+- Trang 32 dùng ảnh Backlog lọc theo người nhận sau khi cập nhật. Bảng 14a đối chiếu năm chức năng với mã Jira và mã kiểm thử. Phụ lục D ghi đầu mối của đủ 13 story. Các phân công được cập nhật ngày 16/12, không dùng để suy ra ai đã thực hiện từng việc trong quá khứ.
+- Dự án có 28 việc đã giao, gồm 13 story, 6 epic, 8 task rủi ro và 1 task lấy phản hồi. Bốn mục mẫu được gắn nhãn jira-sample và giữ riêng trong bản xuất đầy đủ. SCRUM-1 và SCRUM-2 đã trở về backlog. Sprint 1 chỉ có SCRUM-32 ở trạng thái To Do.
+- Trang 33 và 52 giữ Burndown và Velocity gốc. Sprint 0 bắt đầu ngày 09/11 trước mốc 16/11 của kế hoạch nhóm. Hai mục mẫu không có ước lượng. Bốn đợt I1–I4 có tổng 47 điểm trong hồ sơ nhóm và không có bốn sprint đã đóng tương ứng trên Jira.
+- Mục 5.3 và sổ rủi ro dùng đúng loại Task gắn nhãn risk. Slide 5 trình bày các story, phân công, cách kiểm tra rủi ro nhận trùng và việc lấy phản hồi.
 
 ## Thông tin nhóm và minh chứng đã cập nhật
 
-Bìa, bảng phân công trang 5, slide mở đầu và README dùng cùng danh sách bốn thành viên lớp IT6071_TA.2. Đỗ Văn Tô Hiệu phụ trách BE. Bảng 29 ở trang 55 đối chiếu các bước xử lý phiếu với 13 ca kiểm thử tự động. Ảnh bảng Jira cũ được lưu riêng tại [jira-board-sprint0.webp](evidence/jira-board-sprint0.webp). Phụ lục D giải thích thời điểm chụp và hai công việc chuyển sang Sprint 1.
+Bìa, bảng phân công trang 5, slide mở đầu và README dùng cùng danh sách bốn thành viên lớp IT6071_TA.2. Đỗ Văn Tô Hiệu phụ trách BE. Bảng 29 ở trang 55 đối chiếu các bước xử lý phiếu với 13 ca kiểm thử tự động. Ảnh bảng Jira cũ được lưu riêng tại [jira-board-sprint0.webp](evidence/jira-board-sprint0.webp). Phụ lục D giải thích lịch sử của hai việc mẫu và tình trạng hiện tại.
 
 ## Việc cần xác nhận trước khi nộp
 

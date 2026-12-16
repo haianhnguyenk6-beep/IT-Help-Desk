@@ -36,13 +36,25 @@
           "key": "SCRUM-1",
           "summary": "Task 1",
           "status": "To Do",
-          "updated": "2026-12-16T11:28:22.090+0700"
+          "labels": [
+            "jira-sample"
+          ],
+          "updated": "2026-12-16T13:57:38.229+0700",
+          "assignee": "",
+          "type": "Task",
+          "epic": ""
         },
         {
           "key": "SCRUM-2",
           "summary": "Task 2",
           "status": "In Progress",
-          "updated": "2026-12-16T11:28:21.912+0700"
+          "labels": [
+            "jira-sample"
+          ],
+          "updated": "2026-12-16T13:57:35.110+0700",
+          "assignee": "",
+          "type": "Story",
+          "epic": ""
         }
       ]
     },
@@ -52,28 +64,29 @@
       "state": "future",
       "originBoardId": 1,
       "metrics": {
-        "totalIssues": 2,
+        "totalIssues": 1,
         "doneIssues": 0,
-        "inProgressIssues": 1,
+        "inProgressIssues": 0,
         "todoIssues": 1,
         "assignedToMeCount": 0,
-        "unassignedIssues": 2,
-        "overdueIssues": 2,
-        "atRiskIssueCount": 2,
+        "unassignedIssues": 0,
+        "overdueIssues": 0,
+        "atRiskIssueCount": 0,
         "completionPercentage": 0
       },
       "issues": [
         {
-          "key": "SCRUM-1",
-          "summary": "Task 1",
+          "key": "SCRUM-32",
+          "summary": "Collect user feedback on the Wi-Fi ticket workflow for section 8.2",
           "status": "To Do",
-          "updated": "2026-12-16T11:28:22.090+0700"
-        },
-        {
-          "key": "SCRUM-2",
-          "summary": "Task 2",
-          "status": "In Progress",
-          "updated": "2026-12-16T11:28:21.912+0700"
+          "labels": [
+            "project-8",
+            "user-acceptance"
+          ],
+          "updated": "2026-12-16T13:58:58.346+0700",
+          "assignee": "Ngọc Phạm",
+          "type": "Task",
+          "epic": ""
         }
       ]
     }

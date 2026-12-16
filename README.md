@@ -39,4 +39,20 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-[Minh chứng Jira](submission/evidence/jira-issues.csv) gồm 31 công việc. Trong số đó, 7 user story mang nhãn `submission-core` liên quan đến năm chức năng của đề và 4 story mang nhãn `historical-extension` thuộc phần mở rộng trước đây. Phụ lục D giải thích vì sao Sprint 0 ghi nhận 0 điểm. Báo cáo hiện hành nằm trong [submission](submission). Bản PDF cũ có chữ PageNumbers_Fixed trên GitHub lưu lại kế hoạch và các đợt phát triển ban đầu.
+## Theo dõi Project 8 trên Jira
+
+[28 việc của dự án](https://phambaongoc250406.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20labels%20!%3D%20%22jira-sample%22%20ORDER%20BY%20key%20ASC) · [13 user story](https://phambaongoc250406.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20issuetype%20%3D%20Story%20AND%20labels%20!%3D%20%22jira-sample%22%20ORDER%20BY%20key%20ASC) · [7 story của bản demo](https://phambaongoc250406.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20labels%20%3D%20%22submission-core%22%20ORDER%20BY%20key%20ASC) · [8 rủi ro](https://phambaongoc250406.atlassian.net/issues/?jql=project%20%3D%20SCRUM%20AND%20labels%20%3D%20risk%20ORDER%20BY%20key%20ASC)
+
+Cả 28 việc đều có người phụ trách tính đến 16/12/2026. Bảng này thể hiện đầu mối hiện tại của từng story. Nhóm cùng triển khai và kiểm tra theo phân công ở trang 5.
+
+| Người phụ trách | Story liên quan bản demo | Mở rộng trước đây | Để sau |
+| --- | --- | --- | --- |
+| Đỗ Văn Tô Hiệu | US-01, 04, 05, 06 | US-08, 09 | — |
+| Nguyễn Hải Anh | US-02, 03, 11 | US-07, 10 | — |
+| Phạm Bảo Ngọc | — | — | US-12, 13 |
+
+Trần Văn Hải phụ trách tiêu chí nghiệm thu với vai trò Product Owner. [SCRUM-32](https://phambaongoc250406.atlassian.net/browse/SCRUM-32) giao cho Phạm Bảo Ngọc điều phối việc lấy phản hồi cho mục 8.2 trong Sprint 1. Sprint này chưa bắt đầu.
+
+[Ảnh Backlog mới](submission/evidence/Jira_Backlog_Assigned_16-12-2026.jpg) lọc theo ba người nhận việc, hiển thị sáu rủi ro đang theo dõi và hai story để sau. Bốn mục mẫu có nhãn `jira-sample` vẫn có trong [bản xuất đầy đủ](submission/evidence/jira-issues.csv). Sprint 0 chỉ gồm hai mục mẫu. Bốn đợt phát triển và 47 điểm thuộc kế hoạch và biên bản của nhóm.
+
+Nếu không có quyền xem Jira, mở [danh sách dự án](submission/evidence/jira-project.csv), [bảng đối chiếu kiểm thử](submission/evidence/story-traceability.csv) và [sổ rủi ro](submission/evidence/risk-register.csv). Báo cáo hiện hành nằm trong [submission](submission). Bản PageNumbers_Fixed trên GitHub là tài liệu gốc.
