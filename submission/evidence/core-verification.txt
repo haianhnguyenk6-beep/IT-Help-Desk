@@ -3,14 +3,14 @@ Core edition 1.1 | 16 December 2026
 > it-helpdesk-ticket-system@1.1.0 test
 > node --test test/core.test.js
 
-✔ C01 · An empty dashboard has no average (1106.895476ms)
-✔ C02 · An invalid submission leaves the queue empty (54.895637ms)
-✔ C03 · A categorized ticket gets an HD code and its team (26.058293ms)
-✔ C04 · Requester ownership and team queues are respected (26.500678ms)
-✔ C05 · Claiming records one technician; a second claim is refused (49.086323ms)
-✔ C06 · Resolution requires a note, the assigned technician and a valid step (50.409345ms)
-✔ C07 · The requester closes the ticket and the resolution timestamp is preserved (91.771208ms)
-✔ C08 · One completed ticket gives three hours and one resolution (74.789177ms)
+✔ C01 · An empty dashboard has no average (1016.241645ms)
+✔ C02 · An invalid submission leaves the queue empty (66.912554ms)
+✔ C03 · A categorized ticket gets an HD code and its team (22.112984ms)
+✔ C04 · Requester ownership and team queues are respected (33.008804ms)
+✔ C05 · Claiming records one technician; a second claim is refused (33.280547ms)
+✔ C06 · Resolution requires a note, the assigned technician and a valid step (37.515088ms)
+✔ C07 · The requester closes the ticket and the resolution timestamp is preserved (81.579289ms)
+✔ C08 · One completed ticket gives three hours and one resolution (49.701015ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -18,7 +18,7 @@ Core edition 1.1 | 16 December 2026
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4824.14933
+ℹ duration_ms 4044.561325
 
 > it-helpdesk-ticket-system@1.1.0 test:ui
 > node tools/core-ui-check.js
@@ -29,6 +29,7 @@ PASS U03 resolution and requester confirmation
 PASS U04 resolution statistics
 PASS U05 mobile layout and browser console
 
+Additional checks from the earlier run of the same build
 Individual runs with --test-name-pattern
 C01 PASS
 C02 PASS

@@ -37,6 +37,11 @@ Bản nộp dùng một ví dụ phòng máy mất Wi-Fi. Nhân viên gửi phi�
 
 Bìa, bảng phân công trang 5, slide mở đầu và README dùng cùng danh sách bốn thành viên lớp IT6071_TA.2. Đỗ Văn Tô Hiệu phụ trách BE. Bảng 29 ở trang 55 đối chiếu các bước xử lý phiếu với 13 ca kiểm thử tự động. Ảnh bảng Jira cũ được lưu riêng tại [jira-board-sprint0.webp](evidence/jira-board-sprint0.webp). Phụ lục D giải thích lịch sử của hai việc mẫu và tình trạng hiện tại.
 
+## Đối chiếu kế hoạch và rủi ro
+
+- Bảng 10 dùng mã phiên bản, phạm vi, điểm và giờ dự kiến. Nhật ký phát hành ghi nhận 0.2.0 và 0.3.0 cùng ngày 28/11. Các tệp increment-1-review.txt đến increment-4-review.txt dẫn về nguồn gốc và bỏ cột ngày chưa xác minh.
+- Bảng 15 dùng đúng tám tên trên Jira. Cả tám áp dụng Mitigate. R-7 (SCRUM-11) và hai tệp CSV đã dùng cùng kết quả 8 API và 5 giao diện của bản 1.1. Mã TC trong hồ sơ cũ dùng cho phần hồi cứu.
+
 ## Việc cần xác nhận trước khi nộp
 
 - Mục 8.2 cần ý kiến thật của người dùng. Nhờ một người gửi phiếu, theo dõi và xác nhận đóng sau khi kỹ thuật viên xử lý. Ghi ngày, vai trò, thời gian gửi, nhận xét và điều nhóm đã sửa. Nếu người thử là thành viên nhóm, ghi rõ vai trò đó.

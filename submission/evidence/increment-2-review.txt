@@ -1,11 +1,19 @@
-Historical team report extract. See final report for corrections.
+Increment I2  |  Version 0.2.0  |  Historical review
 
-2.5.2. Sprint 2
-2.5.2.1. Goal and plan
-  Sprint              Sprint Goal                    Start               End           Points      Progress
-            Tickets reach the right team
- Sprint 2   automatically, agents update        18/11/2026        28/11/2026             13          100%
-            status, requesters receive email
+Goal
+Tickets reach the correct team. Agents update status and requesters receive email.
+
+The plan allocated 40 hours and 13 points. The team reported all 13 points complete.
+The original sprint table does not establish a verified Jira start or end date.
+For the combined release timeline, see Table 10 and the release history on page 18.
+
+Source
+https://github.com/haianhnguyenk6-beep/IT-Help-Desk/blob/21c0eed9d40e937fcf9fd582f1e3235a19ac0715/submission/evidence/increment-2-original.txt
+
+The following extract retains the original task and review records. The date columns
+and repeated update stamps are omitted. The case IDs below refer to the earlier
+release. For the submitted build, see core-verification.txt (8 API and 5 browser checks).
+
     User story                     Goal for the user                    Owners           Points     Effort (h)
 US-05 Automatic
                        Each ticket reaches the right team           BE, FE, SM                5         10
@@ -55,7 +63,7 @@ Shared
                     Backlog, README, demo preparation             PO                4     Done
                     Weekly report                                 SM (tester)       2     Done
 Total                                                                              40
-                Table 2.18. Product Backlog for Sprint 2 (updated 28/11/2026)
+                Table 2.18. Product Backlog for Sprint 2
 2.5.2.2. User scenarios
 – US-05: As a team lead, I want tickets to be assigned automatically by category so
 that each ticket reaches the right team.
@@ -146,7 +154,7 @@ and tries to take a Hardware ticket
 TC-11 Team lead moves a misfiled
                                         Ticket moves queue; agents cannot move tickets    Pass
 ticket to Network
-                      Table 2.19. Test cases of US-05 (updated 28/11/2026)
+                      Table 2.19. Test cases of US-05
 – US-06: Update status and comment
 + Task: Let agents move a ticket through a fixed workflow and talk to the requester.
 + Description:
@@ -183,7 +191,7 @@ changes the status
 TC-14 New to Resolved; resolve
                                     All three refused with a clear message            Pass
 without note; empty comment
-                     Table 2.20. Test cases of US-06 (updated 28/11/2026)
+                     Table 2.20. Test cases of US-06
 – US-07: Email notification on status change
 + Task: Email the requester whenever someone else changes the ticket's status.
 + Description:
@@ -216,7 +224,7 @@ ticket                                       note; employees cannot open the out
 TC-16 Mail server fails when the             Status still changes; email recorded as failed with
                                                                                                       Pass
 agent takes a ticket                         its reason
-                       Table 2.21. Test cases of US-07 (updated 28/11/2026)
+                       Table 2.21. Test cases of US-07
 2.5.2.4. Version evaluation
    User story                        Result at review                             Verified by        Status
                     Automatic routing; team-only queues;
@@ -228,7 +236,7 @@ US-06                                                                        TC-
                     Email at each change; failure does not block
 US-07                                                                        TC-15, TC-16             Done
                     updates
-                            Table 2.22. Sprint Review 2 (updated 28/11/2026)
+                            Table 2.22. Sprint Review 2
 
    Category                                                    Content
                     3 of 3 stories done (13 of 13 points); 16 of 16 tests passed including

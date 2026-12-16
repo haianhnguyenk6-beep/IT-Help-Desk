@@ -1,13 +1,19 @@
-Historical team report extract. See final report for corrections.
+Increment I3  |  Version 0.3.0  |  Historical review
 
-2.5.3. Sprint 3
-2.5.3.1. Goal and plan
-  Sprint              Sprint Goal                      Start              End          Points      Progress
-            Tickets are tracked against
-            SLA, overdue tickets are
- Sprint 3                                         28/11/2026        28/11/2026           12         100%
-            escalated, requesters rate the
-            result
+Goal
+The system checks deadlines, escalates overdue tickets and collects ratings.
+
+The plan allocated 40 hours and 12 points. The team reported all 12 points complete.
+The original sprint table does not establish a verified Jira start or end date.
+For the combined release timeline, see Table 10 and the release history on page 18.
+
+Source
+https://github.com/haianhnguyenk6-beep/IT-Help-Desk/blob/21c0eed9d40e937fcf9fd582f1e3235a19ac0715/submission/evidence/increment-3-original.txt
+
+The following extract retains the original task and review records. The date columns
+and repeated update stamps are omitted. The case IDs below refer to the earlier
+release. For the submitted build, see core-verification.txt (8 API and 5 browser checks).
+
     User story                     Goal for the user                     Owners          Points    Effort (h)
 US-08 SLA timer       Team leads see which tickets are at risk PO, BE, FE, SM                 5       13
 US-09 Escalate
@@ -61,7 +67,7 @@ Shared                                                            SM (tester)   
                      Backlog, README, demo                        PO                3     Done
                      Weekly report                                SM (tester)       2     Done
 Total                                                                              40
-                  Table 2.25. Product Backlog for Sprint 3 (updated 28/11/2026)
+                  Table 2.25. Product Backlog for Sprint 3
 2.5.3.2. User scenarios
 – US-08: As a team lead, I want an SLA timer for each priority level so that urgent
 tickets are handled on time.
@@ -152,7 +158,7 @@ TC-18 Critical ticket unresolved after
 TC-19 Medium resolved after 2 h;
                                          First Met (clock stops); second Breached             Pass
 Critical resolved after 3 h
-                       Table 2.26. Test cases of US-08 (updated 28/11/2026)
+                       Table 2.26. Test cases of US-08
                                                38
 
 – US-09: Escalate overdue tickets
@@ -193,7 +199,7 @@ ticket in time, one resolved         email per ticket
 TC-24 Team lead, employee and        Overdue first, summary figures; employee refused,
                                                                                             Pass
 manager open the SLA page            manager allowed
-                      Table 2.27. Test cases of US-09 (updated 28/11/2026)
+                      Table 2.27. Test cases of US-09
                                              40
 
 – US-10: Rate the resolution
@@ -225,7 +231,7 @@ TC-22 Requester rates a closed ticket
 TC-23 Rate before closing, as another
                                       Refused (400, 403, 400, 409)                                   Pass
 user, with 6 stars, twice
-                       Table 2.28. Test cases of US-10 (updated 28/11/2026)
+                       Table 2.28. Test cases of US-10
 2.5.3.4. Version evaluation
    User story                        Result at review                           Verified by          Status
                     Due time and SLA state everywhere a ticket is
@@ -235,7 +241,7 @@ US-08                                                                      TC-17
 US-09               One escalation per overdue ticket; SLA page                                      Done
                                                                            24
 US-10               Rating once after closure                              TC-22, TC-23              Done
-                            Table 2.29. Sprint Review 3 (updated 28/11/2026)
+                            Table 2.29. Sprint Review 3
 
    Category                                                 Content
                     3 of 3 stories done (12 of 12 points); 24 of 24 tests passed; the 16 older tests passed

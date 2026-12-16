@@ -1,15 +1,19 @@
-Historical team report extract, with demonstration login values omitted. See final report for corrections.
+Increment I1  |  Version 0.1.0  |  Historical review
 
-2.5.1. Sprint 1
-2.5.1.1. Goal and plan
-  Sprint               Sprint Goal                  Start             End           Points      Progress
-              Employees log in, create tickets
- Sprint 1                                      17/11/2026        17/11/2026           14            100%
-              and see their status; agents see
-                                                     15
+Goal
+Employees log in, submit a ticket and track its status. A technician sees the queue and claims a ticket.
 
-  Sprint            Sprint Goal                      Start          End            Points    Progress
-           a queue and take tickets
+The plan allocated 41 hours and 14 points. The team reported all 14 points complete.
+The original sprint table does not establish a verified Jira start or end date.
+For the combined release timeline, see Table 10 and the release history on page 18.
+
+Source
+https://github.com/haianhnguyenk6-beep/IT-Help-Desk/blob/21c0eed9d40e937fcf9fd582f1e3235a19ac0715/submission/evidence/increment-1-original.txt
+
+The following extract retains the original task and review records. The date columns
+and repeated update stamps are omitted. The case IDs below refer to the earlier
+release. For the submitted build, see core-verification.txt (8 API and 5 browser checks).
+
     User story                  Goal for the user                   Owners          Points   Effort (h)
                      Staff log in; each role opens its own
 US-01 Log in                                                     PO, BE, SM            3        10
@@ -50,7 +54,7 @@ new tickets         Agent queue page                               Front-end dev
 Shared                                                             SM, PO               4       Done
                     preparation
 Total                                                                                  41
-                 Table 2.10. Product Backlog for Sprint 1 (updated 17/11/2026)
+                 Table 2.10. Product Backlog for Sprint 1
 2.5.1.2. User scenarios
 – US-01: As an employee, I want to log in with my company account so that only
 staff can submit IT requests.
@@ -145,7 +149,7 @@ TC-01 Employee logs in with valid   The employee home page opens                
               Test case                              Expected result         Status
 credentials
 TC-02 Login with a wrong password   Error message, no access                  Pass
-                     Table 2.11. Test cases of US-01 (updated 17/11/2026)
+                     Table 2.11. Test cases of US-01
 – US-02: Create a ticket
 + Task: Let employees submit an IT problem as a ticket.
 + Description:
@@ -181,7 +185,7 @@ TC-03 Complete form with an image
                                         Ticket created with code HD-xxxx and status New    Pass
 attached
 TC-04 Title left empty                  Error shown, no ticket created                     Pass
-                         Table 2.12. Test cases of US-02 (updated 17/11/2026)
+                         Table 2.12. Test cases of US-02
 – US-03: View my ticket status
 + Task: Let employees follow the tickets they submitted.
 + Description:
@@ -208,7 +212,7 @@ TC-05 Employee A has sent two
                                     Both listed with code, title, status and date    Pass
 tickets
 TC-06 Employee B opens My tickets   Employee A's tickets not visible                 Pass
-                    Table 2.13. Test cases of US-03 (updated 17/11/2026)
+                    Table 2.13. Test cases of US-03
 – US-04: Queue of new tickets
 + Task: Let agents see new tickets in order of urgency and take one.
 + Description:
@@ -243,14 +247,14 @@ tickets
                                           In Progress, assigned to the agent, removed from
 TC-08 Agent takes a ticket                                                                             Pass
                                           the queue
-                       Table 2.14. Test cases of US-04 (updated 17/11/2026)
+                       Table 2.14. Test cases of US-04
 2.5.1.4. Version evaluation
    User story                          Result at review                           Verified by          Status
 US-01               Login for four roles; wrong password refused            TC-01, TC-02               Done
 US-02               Ticket with code and status New; attachment saved TC-03, TC-04                     Done
 US-03               Own tickets only                                        TC-05, TC-06               Done
 US-04               Queue by priority; Take assigns the agent               TC-07, TC-08               Done
-                            Table 2.15. Sprint Review 1 (updated 17/11/2026)
+                            Table 2.15. Sprint Review 1
 
    Category                                                  Content
                     4 of 4 stories done (14 of 14 points); 8 of 8 automated tests passed
