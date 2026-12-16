@@ -22,10 +22,20 @@ Bản nộp dùng một ví dụ phòng máy mất Wi-Fi. Nhân viên gửi phi�
 
 - Ứng dụng chạy mặc định với quy trình Mới → Đang xử lý → Đã giải quyết → Đã đóng. Dashboard có bốn chỉ số. Phiếu đóng vẫn được tính một lần vào tổng đã giải quyết.
 - Đã bỏ khỏi ứng dụng nộp phần tải tệp, email, bình luận tự do, chuyển nhóm thủ công, mở lại, SLA, cảnh báo, đánh giá sao, xuất CSV và bộ lọc theo kỳ. Mô tả và ghi chú khắc phục vẫn có. Các thử nghiệm lịch sử về những phần này được ghi trong hồ sơ phát triển.
-- Phân công BE có ba đầu việc chính. FE làm biểu mẫu, danh sách, nút thao tác và thống kê. PO chốt tiêu chí. SM/QA theo dõi tiến độ và kiểm thử. Các số giờ và story point cũ trong hồ sơ sprint là kế hoạch lịch sử.
+- Phân công BE có ba đầu việc chính. FE làm biểu mẫu, danh sách, nút thao tác và thống kê. PO chốt tiêu chí. Scrum Master theo dõi tiến độ và điều phối kiểm thử. Các số giờ và story point cũ trong hồ sơ sprint là kế hoạch lịch sử.
 - Báo cáo có chín chương và phụ lục. Slide có sáu trang. Bản kiểm chứng mới đạt 8/8 kiểm tra API và 5/5 kiểm tra Chromium, gồm kiểm tra màn hình 390 px. Chạy bằng dữ liệu tổng hợp.
 - Trên Jira, nhãn submission-core đánh dấu bảy story liên quan luồng hiện tại (US-01–06 và US-11). Nhãn historical-extension đánh dấu bốn story bổ sung (US-07–10). Một số story gốc còn mô tả tính năng rộng hơn bản nộp. Trạng thái và ước lượng gốc được bảo toàn.
 
-## Các mục còn cần dữ liệu thật
+## Minh chứng Jira ngày 16/12/2026
 
-Board được cung cấp chưa có sprint đã đóng. Gói có ảnh Sprint 0, dữ liệu backlog và biểu đồ ví dụ từ hai issue. Vẫn còn thiếu ảnh giao diện backlog sau cập nhật và Burndown/Velocity lịch sử từ Jira Reports. Các ô thông tin giảng viên, lớp, tên, MSSV và nghiệm thu người dùng được để trống theo yêu cầu. Nếu có hồ sơ gốc, nhóm điền vào bản Word rồi xuất lại PDF.
+Trang 32 và 33 ghi lại Backlog và Burndown trước khi đóng Sprint 0. Ảnh Velocity ở mục 8.3 được chụp sau khi đóng. Xem phụ lục D để đối chiếu thời điểm và hai việc chuyển tiếp. Jira ghi nhận 0 điểm hoàn thành. Hồ sơ cũ mô tả bốn đợt phát triển có tổng 47 điểm. Hai con số có phạm vi khác nhau.
+
+## Thông tin nhóm và minh chứng đã cập nhật
+
+Bìa, bảng phân công trang 5, slide mở đầu và README dùng cùng danh sách bốn thành viên lớp IT6071_TA.2. Đỗ Văn Tô Hiệu phụ trách BE. Bảng 29 ở trang 55 đối chiếu các bước xử lý phiếu với 13 ca kiểm thử tự động. Ảnh bảng Jira cũ được lưu riêng tại [jira-board-sprint0.webp](evidence/jira-board-sprint0.webp). Phụ lục D giải thích thời điểm chụp và hai công việc chuyển sang Sprint 1.
+
+## Việc cần xác nhận trước khi nộp
+
+- Mục 8.2 cần ý kiến thật của người dùng. Nhờ một người gửi phiếu, theo dõi và xác nhận đóng sau khi kỹ thuật viên xử lý. Ghi ngày, vai trò, thời gian gửi, nhận xét và điều nhóm đã sửa. Nếu người thử là thành viên nhóm, ghi rõ vai trò đó.
+- Mục 8.3 chỉ có dữ liệu Jira của Sprint 0 đã đóng. Cần lịch giao và ngày nghiệm thu thật của các đợt trước để kết luận toàn dự án có đúng hạn hay không.
+- Chạy thử trên máy thuyết trình theo [hướng dẫn](../README.md) và kiểm tra quyền truy cập Jira của người chấm.

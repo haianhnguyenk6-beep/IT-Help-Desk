@@ -1,0 +1,30 @@
+﻿Key,Type,Summary,Status
+SCRUM-3,Task,Task 3,In Progress
+SCRUM-4,Subtask,Subtask 2.1,To Do
+SCRUM-5,Task,R-1 Ticket routing and assignment errors,Done
+SCRUM-6,Task,R-2 SLA tracking and escalation failures,In Progress
+SCRUM-7,Task,R-3 Unauthorized access to ticket data,In Progress
+SCRUM-8,Task,R-4 Email and notification integration failure,In Progress
+SCRUM-9,Task,R-5 Low user adoption of the ticket system,To Do
+SCRUM-10,Task,R-6 System downtime or performance issues during peak load,In Progress
+SCRUM-11,Task,R-7 Regression when requirements change,Done
+SCRUM-12,Task,R-8 Escalation check stops while the server is down,In Progress
+SCRUM-13,Story,US-01 · Sign in and open the workspace for the user's role,Done
+SCRUM-14,Story,US-02 · Submit a categorized support request,Done
+SCRUM-15,Story,US-03 · Track my submitted tickets,Done
+SCRUM-16,Story,US-04 · Claim the next ticket from a team's priority queue,Done
+SCRUM-17,Story,US-05 · Route a ticket by category and reassign its team,Done
+SCRUM-18,Story,US-06 · Update ticket status and record the resolution,Done
+SCRUM-19,Story,US-07 · Notify the requester of status changes,Done
+SCRUM-20,Story,US-08 · Track the SLA deadline by priority,Done
+SCRUM-21,Story,US-09 · Escalate overdue open tickets once,Done
+SCRUM-22,Story,US-10 · Rate a completed resolution,Done
+SCRUM-23,Story,US-11 · Review resolution statistics and export tickets,Done
+SCRUM-24,Story,US-12 · Search a self-service knowledge base,To Do
+SCRUM-25,Story,US-13 · Classify tickets with AI assistance,To Do
+SCRUM-26,Epic,E1 · Access and roles,Done
+SCRUM-27,Epic,E2 · Submit and track tickets,Done
+SCRUM-28,Epic,E3 · Route and handle tickets,Done
+SCRUM-29,Epic,E4 · SLA and escalation,Done
+SCRUM-30,Epic,E5 · Reporting and feedback,Done
+SCRUM-31,Epic,E6 · Self-service,To Do

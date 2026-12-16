@@ -1,5 +1,5 @@
 {
-  "retrievedOn": "2026-12-14",
+  "date": "2026-12-16",
   "board": {
     "id": 1,
     "name": "SCRUM board",
@@ -15,9 +15,10 @@
     {
       "id": 2,
       "name": "SCRUM Sprint 0",
-      "state": "active",
+      "state": "closed",
       "startDate": "2026-11-09T02:22:37.797Z",
       "endDate": "2026-11-23T02:22:37.797Z",
+      "completeDate": "2026-12-16T04:28:21.729Z",
       "originBoardId": 1,
       "metrics": {
         "totalIssues": 2,
@@ -32,14 +33,16 @@
       },
       "issues": [
         {
-          "key": "SCRUM-2",
-          "summary": "Task 2",
-          "status": "In Progress"
-        },
-        {
           "key": "SCRUM-1",
           "summary": "Task 1",
-          "status": "To Do"
+          "status": "To Do",
+          "updated": "2026-12-16T11:28:22.090+0700"
+        },
+        {
+          "key": "SCRUM-2",
+          "summary": "Task 2",
+          "status": "In Progress",
+          "updated": "2026-12-16T11:28:21.912+0700"
         }
       ]
     },
@@ -49,17 +52,30 @@
       "state": "future",
       "originBoardId": 1,
       "metrics": {
-        "totalIssues": 0,
+        "totalIssues": 2,
         "doneIssues": 0,
-        "inProgressIssues": 0,
-        "todoIssues": 0,
+        "inProgressIssues": 1,
+        "todoIssues": 1,
         "assignedToMeCount": 0,
-        "unassignedIssues": 0,
-        "overdueIssues": 0,
-        "atRiskIssueCount": 0,
+        "unassignedIssues": 2,
+        "overdueIssues": 2,
+        "atRiskIssueCount": 2,
         "completionPercentage": 0
       },
-      "issues": []
+      "issues": [
+        {
+          "key": "SCRUM-1",
+          "summary": "Task 1",
+          "status": "To Do",
+          "updated": "2026-12-16T11:28:22.090+0700"
+        },
+        {
+          "key": "SCRUM-2",
+          "summary": "Task 2",
+          "status": "In Progress",
+          "updated": "2026-12-16T11:28:21.912+0700"
+        }
+      ]
     }
   ]
 }

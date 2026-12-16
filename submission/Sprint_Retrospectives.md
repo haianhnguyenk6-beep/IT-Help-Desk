@@ -1,6 +1,6 @@
 # Sprint retrospectives
 
-The four evaluation tables below are part of the group's original report. The page references count the cover as page 1. Chapter 7 of the revised report presents the team's notes. The current board has no closed sprint from which to recover a native historical report.
+The four evaluation tables below are part of the group's original report. The page references count the cover as page 1. Chapter 7 of the revised report presents the team's notes. Jira recorded a separate Sprint 0, which closed on 16 December 2026. Both work items carried over into the planned Sprint 1. Section 8.3 shows the zero-point velocity for Sprint 0. The four increments below come from the original team report.
 
 | Review in the original report | Where to read it | Question addressed in the review |
 | --- | --- | --- |
