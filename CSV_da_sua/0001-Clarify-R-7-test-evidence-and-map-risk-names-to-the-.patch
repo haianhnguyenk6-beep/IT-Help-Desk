@@ -1,0 +1,59 @@
+From 2ef28ffe5372bdb66de9107f45078a061755c2cb Mon Sep 17 00:00:00 2001
+From: daiijin <tranvanhai281106@gmail.com>
+Date: Wed, 16 Dec 2026 15:49:05 +0700
+Subject: [PATCH] Clarify R-7 test evidence and map risk names to the report
+
+R-7 said "Submission verification passed 32 API cases and 52 browser
+checks", which reads as the current submission. Those results come from
+the full build on 15 December 2026 (recheck-2026-12-15.json); core
+edition 1.1 is verified by 8 API and 5 browser checks (16 December).
+
+risk-register.csv gains a "Name in report" column so each Jira summary
+(SCRUM-5 to SCRUM-12) can be matched to the risk names in Table 15 and
+section 5.1. The Jira summaries themselves are unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ IT_Helpdesk_Risks_Final_Jira_Import.csv |  2 +-
+ submission/evidence/risk-register.csv   | 18 +++++++++---------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/IT_Helpdesk_Risks_Final_Jira_Import.csv b/IT_Helpdesk_Risks_Final_Jira_Import.csv
+index 678e2fa..6f131d2 100644
+--- a/IT_Helpdesk_Risks_Final_Jira_Import.csv
++++ b/IT_Helpdesk_Risks_Final_Jira_Import.csv
+@@ -11,7 +11,7 @@ SCRUM-9,R-5 Low user adoption of the ticket system,Task,"Employees may keep repo
+ Probability 3, Impact 3, Strategy Mitigate, Risk state Active.",To Do,risk,risk-active
+ SCRUM-10,R-6 System downtime or performance issues during peak load,Task,"A large requester history can slow the employee list. Four 15-second scenarios ran locally with 50 connections each and 10,000 tickets initially. On 14 December 2026, p99 was 216 ms for the queue, 406 ms for My tickets, 21 ms for the dashboard and 109 ms for create. Zero errors and zero non-2xx responses. On 15 December, the isolated benchmark produced p99 of 151 / 181 / 20 / 90 ms in the same scenario order. All four returned zero errors and zero non-2xx responses. Review service performance again on deployment hardware.
+ Probability 1, Impact 4, Strategy Mitigate, Risk state Mitigated.",In Progress,risk,risk-mitigated
+-SCRUM-11,R-7 Regression when requirements change,Task,"Changed routing rules can invalidate earlier fixtures. The archived delivery suite contained 31 API cases. Submission verification passed 32 API cases and 52 browser checks, including TC-32 for the resolved-ticket transfer. Repeat regression checks whenever workflow rules change.
++SCRUM-11,R-7 Regression when requirements change,Task,"Changed routing rules can invalidate earlier fixtures. The archived delivery suite contained 31 API cases. On 15 December 2026 the full build passed 32 API cases and 52 browser checks, including TC-32 for the resolved-ticket transfer (recheck-2026-12-15.json). Core edition 1.1 replaced that suite with 8 API checks and 5 browser checks, all passing on 16 December 2026 (core-verification.txt). Repeat regression checks whenever workflow rules change.
+ Probability 1, Impact 3, Strategy Mitigate, Risk state Closed.",Done,risk,risk-closed
+ SCRUM-12,R-8 Escalation check stops while the server is down,Task,"No escalation happens while the server is stopped. Final: the check runs on startup and escalates each ticket once (TC-21). Hand over: run the server under a process manager that restarts it automatically.
+ Probability 2, Impact 4, Strategy Mitigate, Risk state Mitigated.",In Progress,risk,risk-mitigated
+diff --git a/submission/evidence/risk-register.csv b/submission/evidence/risk-register.csv
+index e13fcd3..83b4c96 100644
+--- a/submission/evidence/risk-register.csv
++++ b/submission/evidence/risk-register.csv
+@@ -1,9 +1,9 @@
+-﻿Summary,Issue Type,Description,Probability,Impact,Strategy,Jira key,Labels,Jira status,Assignee,Risk state
+-R-1 Ticket routing and assignment errors,Task,Tickets may reach the wrong support team. Final: category-to-team rules (US-05) and team-lead reassignment verified by TC-09 and TC-11 in every regression run of Sprints 2-4. Closed at project end.,2,4,Mitigate,SCRUM-5,"risk, risk-closed",Done,Đỗ Văn Tô Hiệu,Closed
+-R-2 SLA tracking and escalation failures,Task,Overdue tickets may go unnoticed. Final: SLA timer (US-08) and one-time escalation to team leads (US-09) verified by TC-17 to TC-21 and TC-24. Hand over to operations: monitor escalation emails.,2,5,Mitigate,SCRUM-6,"risk, risk-mitigated",In Progress,Ngọc Phạm,Mitigated
+-R-3 Unauthorized access to ticket data,Task,"Role, ownership and team checks reduce the likelihood of unauthorized access to ticket data. TC-06, TC-10, TC-13, TC-23, TC-24 and TC-29 cover representative permission rules. Review access controls before a pilot. Probability reduced from 2 to 1.",1,5,Mitigate,SCRUM-7,"risk, risk-mitigated",In Progress,Đỗ Văn Tô Hiệu,Mitigated
+-R-4 Email and notification integration failure,Task,SMTP errors may stop notifications. Final: outbox records every email and a mail failure never blocks a status change (TC-16). Hand over: configure and monitor the production SMTP server.,2,3,Mitigate,SCRUM-8,"risk, risk-mitigated",In Progress,Hải Anh Nguyễn,Mitigated
+-R-5 Low user adoption of the ticket system,Task,"Employees may keep reporting issues by phone. Final: ratings (US-10) and the dashboard (US-11) can measure satisfaction, but no real users have used the system yet. Remains open until a pilot with real staff.",3,3,Mitigate,SCRUM-9,"risk, risk-active",To Do,Ngọc Phạm,Active
+-R-6 System downtime or performance issues during peak load,Task,"A large requester history can slow the employee list. Four 15-second scenarios ran locally with 50 connections each and 10,000 tickets initially. On 14 December 2026, p99 was 216 ms for the queue, 406 ms for My tickets, 21 ms for the dashboard and 109 ms for create. Zero errors and zero non-2xx responses. On 15 December, the isolated benchmark produced p99 of 151 / 181 / 20 / 90 ms in the same scenario order. All four returned zero errors and zero non-2xx responses. Review service performance again on deployment hardware.",1,4,Mitigate,SCRUM-10,"risk, risk-mitigated",In Progress,Đỗ Văn Tô Hiệu,Mitigated
+-R-7 Regression when requirements change,Task,"Changed routing rules can invalidate earlier fixtures. The archived delivery suite contained 31 API cases. Submission verification passed 32 API cases and 52 browser checks, including TC-32 for the resolved-ticket transfer. Repeat regression checks whenever workflow rules change.",1,3,Mitigate,SCRUM-11,"risk, risk-closed",Done,Ngọc Phạm,Closed
+-R-8 Escalation check stops while the server is down,Task,No escalation happens while the server is stopped. Final: the check runs on startup and escalates each ticket once (TC-21). Hand over: run the server under a process manager that restarts it automatically.,2,4,Mitigate,SCRUM-12,"risk, risk-mitigated",In Progress,Ngọc Phạm,Mitigated
++﻿Summary,Name in report (Table 15 and section 5.1),Issue Type,Description,Probability,Impact,Strategy,Jira key,Labels,Jira status,Assignee,Risk state
++R-1 Ticket routing and assignment errors,Tickets routed to the wrong team,Task,Tickets may reach the wrong support team. Final: category-to-team rules (US-05) and team-lead reassignment verified by TC-09 and TC-11 in every regression run of Sprints 2-4. Closed at project end.,2,4,Mitigate,SCRUM-5,"risk, risk-closed",Done,Đỗ Văn Tô Hiệu,Closed
++R-2 SLA tracking and escalation failures,SLA tracking or escalation fails,Task,Overdue tickets may go unnoticed. Final: SLA timer (US-08) and one-time escalation to team leads (US-09) verified by TC-17 to TC-21 and TC-24. Hand over to operations: monitor escalation emails.,2,5,Mitigate,SCRUM-6,"risk, risk-mitigated",In Progress,Ngọc Phạm,Mitigated
++R-3 Unauthorized access to ticket data,Unauthorised access to ticket data,Task,"Role, ownership and team checks reduce the likelihood of unauthorized access to ticket data. TC-06, TC-10, TC-13, TC-23, TC-24 and TC-29 cover representative permission rules. Review access controls before a pilot. Probability reduced from 2 to 1.",1,5,Mitigate,SCRUM-7,"risk, risk-mitigated",In Progress,Đỗ Văn Tô Hiệu,Mitigated
++R-4 Email and notification integration failure,Email integration fails,Task,SMTP errors may stop notifications. Final: outbox records every email and a mail failure never blocks a status change (TC-16). Hand over: configure and monitor the production SMTP server.,2,3,Mitigate,SCRUM-8,"risk, risk-mitigated",In Progress,Hải Anh Nguyễn,Mitigated
++R-5 Low user adoption of the ticket system,Staff keep reporting by phone,Task,"Employees may keep reporting issues by phone. Final: ratings (US-10) and the dashboard (US-11) can measure satisfaction, but no real users have used the system yet. Remains open until a pilot with real staff.",3,3,Mitigate,SCRUM-9,"risk, risk-active",To Do,Ngọc Phạm,Active
++R-6 System downtime or performance issues during peak load,System slow or down under load,Task,"A large requester history can slow the employee list. Four 15-second scenarios ran locally with 50 connections each and 10,000 tickets initially. On 14 December 2026, p99 was 216 ms for the queue, 406 ms for My tickets, 21 ms for the dashboard and 109 ms for create. Zero errors and zero non-2xx responses. On 15 December, the isolated benchmark produced p99 of 151 / 181 / 20 / 90 ms in the same scenario order. All four returned zero errors and zero non-2xx responses. Review service performance again on deployment hardware.",1,4,Mitigate,SCRUM-10,"risk, risk-mitigated",In Progress,Đỗ Văn Tô Hiệu,Mitigated
++R-7 Regression when requirements change,Regression when requirements change,Task,"Changed routing rules can invalidate earlier fixtures. The archived delivery suite contained 31 API cases. On 15 December 2026 the full build passed 32 API cases and 52 browser checks, including TC-32 for the resolved-ticket transfer (recheck-2026-12-15.json). Core edition 1.1 replaced that suite with 8 API checks and 5 browser checks, all passing on 16 December 2026 (core-verification.txt). Repeat regression checks whenever workflow rules change.",1,3,Mitigate,SCRUM-11,"risk, risk-closed",Done,Ngọc Phạm,Closed
++R-8 Escalation check stops while the server is down,Escalation check stops while the server is down,Task,No escalation happens while the server is stopped. Final: the check runs on startup and escalates each ticket once (TC-21). Hand over: run the server under a process manager that restarts it automatically.,2,4,Mitigate,SCRUM-12,"risk, risk-mitigated",In Progress,Ngọc Phạm,Mitigated
+-- 
+2.51.2.windows.1
+
